@@ -1,0 +1,12 @@
+.DS_Store
+
+# Generated iPad deployment files
+/ipad-pwa/dist/
+
+# Local OpenAI Sites hosting config (kept locally for deployment)
+/ipad-pwa/.openai/
+
+# Personal exports from the vocabulary app
+ielts-vocab-progress*.json
+ielts-custom-vocab*.json
+toefl-random-vocab-progress*.json

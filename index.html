@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>雅思核心词学习工具</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside id="pageNav" class="page-nav" aria-label="页面导航">
+      <div class="page-nav-head">
+        <div>
+          <span>页面导航</span>
+          <strong><span id="pageNavCurrent">1</span>/<span id="pageNavTotal">145</span></strong>
+        </div>
+        <button type="button" id="pageNavToggle" class="page-nav-toggle" aria-label="收起页面导航" title="收起页面导航">‹</button>
+      </div>
+
+      <div class="page-nav-summary">
+        <div class="page-nav-summary-text">
+          <span>当前页</span>
+          <strong id="pageNavStatus">0 / 25</strong>
+        </div>
+        <div class="page-nav-track" aria-hidden="true">
+          <span id="pageNavFill"></span>
+        </div>
+      </div>
+
+      <div class="page-nav-legend" aria-label="页面状态说明">
+        <span><i class="page-dot current"></i>当前</span>
+        <span><i class="page-dot done"></i>完成</span>
+        <span><i class="page-dot key"></i>重点</span>
+      </div>
+
+      <div id="pageNavList" class="page-nav-list" role="list"></div>
+    </aside>
+
+    <aside class="quick-actions" aria-label="强化练习">
+      <button type="button" id="focusModeButton" class="quick-action-button">一键筛选</button>
+      <button type="button" id="randomModeButton" class="quick-action-button">随机刷题</button>
+      <button type="button" id="exitSpecialModeButton" class="quick-action-button secondary" hidden>返回分页</button>
+    </aside>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <div>
+            <h1>雅思核心词</h1>
+            <p>5 x 5 离线学习卡片</p>
+          </div>
+        </div>
+
+        <button type="button" id="customBookOpen" class="custom-book-open">生词本</button>
+
+        <section class="stats" aria-label="学习统计">
+          <div class="stat">
+            <span class="stat-label">总词数</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">待复习</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">重点</span>
+            <strong id="topFocusCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">已掌握</span>
+            <strong id="familiarCount">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <main class="workspace">
+        <section class="toolbar" aria-label="操作栏">
+          <div class="pager" aria-label="分页">
+            <button type="button" id="prevPage" class="icon-button" aria-label="上一页" title="上一页">‹</button>
+            <label class="page-jump">
+              <span>第</span>
+              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+              <span id="pageTotalText">/ 145 页</span>
+            </label>
+            <button type="button" id="nextPage" class="icon-button" aria-label="下一页" title="下一页">›</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="筛选">
+            <button type="button" id="filterAll" class="segment active" data-filter="all">全部</button>
+            <button type="button" id="filterReview" class="segment" data-filter="review">待复习</button>
+          </div>
+
+          <div class="actions" aria-label="学习操作">
+            <button type="button" id="shufflePage">重新洗牌</button>
+            <button type="button" id="clearPage">清空当前页</button>
+            <button type="button" id="exportData">导出进度</button>
+            <button type="button" id="importData">导入进度</button>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换主题">
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span id="themeText">深色</span>
+            </button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </section>
+
+        <section class="progress-panel" aria-label="进度统计">
+          <div class="progress-item progress-wide">
+            <div class="progress-head">
+              <span>总体完成率</span>
+              <strong id="overallProgressText">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="overallProgressFill" class="progress-fill"></span>
+            </div>
+          </div>
+
+          <div class="progress-item progress-wide">
+            <div class="progress-head">
+              <span>当前页完成率</span>
+              <strong id="pageProgressText">0 / 25</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="pageProgressFill" class="progress-fill page-fill"></span>
+            </div>
+          </div>
+
+          <div class="progress-metric">
+            <span>重点词</span>
+            <strong id="focusCount">0</strong>
+          </div>
+
+          <div class="progress-metric">
+            <span>已完成页</span>
+            <strong id="completedPagesCount">0 / 145</strong>
+          </div>
+        </section>
+
+        <section class="legend" aria-label="状态说明">
+          <span><i class="dot pending"></i>待复习</span>
+          <span><i class="dot focus"></i>重点</span>
+          <span><i class="dot mastered"></i>已掌握</span>
+        </section>
+
+        <section id="specialModeNotice" class="special-mode-notice" hidden aria-live="polite">
+          <div>
+            <span id="specialModeTitle">强化模式</span>
+            <strong id="specialModeCount">0 个单词</strong>
+          </div>
+          <p id="specialModeDescription"></p>
+          <button type="button" id="specialModeUndo" class="special-mode-undo" hidden>撤销</button>
+        </section>
+
+        <section id="wordGrid" class="word-grid" aria-label="单词网格"></section>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <dialog id="customBookDialog" class="custom-book-dialog" aria-label="生词本">
+      <section class="custom-book">
+        <header class="custom-book-head">
+          <div>
+            <span>独立生词本</span>
+            <h2>阅读与听力生词</h2>
+          </div>
+          <button type="button" id="customBookClose" class="icon-button" aria-label="关闭生词本" title="关闭生词本">×</button>
+        </header>
+
+        <form id="customWordForm" class="custom-word-form">
+          <input id="customWordInput" type="text" autocomplete="off" placeholder="输入单词或短语">
+          <button type="submit">添加</button>
+        </form>
+
+        <section class="custom-book-stats" aria-label="生词本统计">
+          <div>
+            <span>总数</span>
+            <strong id="customTotalCount">0</strong>
+          </div>
+          <div>
+            <span>普通</span>
+            <strong id="customNormalCount">0</strong>
+          </div>
+          <div>
+            <span>高亮</span>
+            <strong id="customHighlightCount">0</strong>
+          </div>
+        </section>
+
+        <section class="custom-book-tools" aria-label="生词本工具">
+          <input id="customSearchInput" type="search" autocomplete="off" placeholder="搜索生词">
+          <div class="segmented" role="group" aria-label="生词筛选">
+            <button type="button" id="customFilterAll" class="segment active">全部</button>
+            <button type="button" id="customFilterNormal" class="segment">普通</button>
+            <button type="button" id="customFilterHighlight" class="segment">高亮</button>
+          </div>
+          <label class="custom-sort">
+            <span>排序</span>
+            <select id="customSortSelect">
+              <option value="recent">最近添加</option>
+              <option value="alpha">字母 A-Z</option>
+              <option value="highlight">高亮优先</option>
+            </select>
+          </label>
+          <button type="button" id="customExport">导出生词</button>
+          <button type="button" id="customImport">导入生词</button>
+          <input id="customImportFile" type="file" accept="application/json,.json" hidden>
+        </section>
+
+        <section id="customWordList" class="custom-word-list" aria-label="生词列表"></section>
+
+        <section class="custom-pagination" aria-label="生词本分页">
+          <button type="button" id="customPrevPage">上一页</button>
+          <strong id="customPageInfo">第 1 / 1 页</strong>
+          <button type="button" id="customNextPage">下一页</button>
+        </section>
+
+        <p id="customBookMessage" class="custom-book-message" role="status" aria-live="polite"></p>
+      </section>
+    </dialog>
+
+    <script src="core-words.js"></script>
+    <script src="vocab-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

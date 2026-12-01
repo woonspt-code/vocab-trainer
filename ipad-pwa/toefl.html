@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#247c6d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="背单词">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <title>TOEFL 乱序词学习工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ipad.css">
+  </head>
+  <body class="toefl-page" data-default-nav-collapsed="true">
+    <div class="app-bar">
+      <nav class="book-switcher" aria-label="切换词表">
+        <a href="./">雅思核心词</a>
+        <a href="./toefl" aria-current="page">TOEFL 乱序词</a>
+      </nav>
+      <button type="button" id="checkOffline" class="offline-check" title="检查离线资源及更新">
+        <span id="offlineStatus" role="status" aria-live="polite">准备离线资源</span>
+      </button>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <div>
+            <h1>TOEFL 乱序词</h1>
+            <p>5 x 5 离线学习卡片</p>
+          </div>
+        </div>
+
+        <section class="stats" aria-label="学习统计">
+          <div class="stat">
+            <span class="stat-label">总词数</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">待复习</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">重点</span>
+            <strong id="topFocusCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">已掌握</span>
+            <strong id="familiarCount">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <main class="workspace">
+        <section class="toolbar" aria-label="操作栏">
+          <div class="pager" aria-label="分页">
+            <button type="button" id="prevPage" class="icon-button" aria-label="上一页" title="上一页">‹</button>
+            <label class="page-jump">
+              <span>第</span>
+              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+              <span id="pageTotalText">/ 415 页</span>
+            </label>
+            <button type="button" id="nextPage" class="icon-button" aria-label="下一页" title="下一页">›</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="筛选">
+            <button type="button" id="filterAll" class="segment active" data-filter="all">全部</button>
+            <button type="button" id="filterReview" class="segment" data-filter="review">待复习</button>
+          </div>
+
+          <div class="actions" aria-label="学习操作">
+            <button type="button" id="shufflePage">重新洗牌</button>
+            <button type="button" id="clearPage">清空当前页</button>
+            <button type="button" id="exportData">导出进度</button>
+            <button type="button" id="importData">导入进度</button>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换主题">
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span id="themeText">深色</span>
+            </button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </section>
+
+        <section class="progress-panel" aria-label="进度统计">
+          <div class="progress-item progress-wide">
+            <div class="progress-head">
+              <span>总体完成率</span>
+              <strong id="overallProgressText">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="overallProgressFill" class="progress-fill"></span>
+            </div>
+          </div>
+
+          <div class="progress-item progress-wide">
+            <div class="progress-head">
+              <span>当前页完成率</span>
+              <strong id="pageProgressText">0 / 25</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="pageProgressFill" class="progress-fill page-fill"></span>
+            </div>
+          </div>
+
+          <div class="progress-metric">
+            <span>重点词</span>
+            <strong id="focusCount">0</strong>
+          </div>
+
+          <div class="progress-metric">
+            <span>已完成页</span>
+            <strong id="completedPagesCount">0 / 415</strong>
+          </div>
+        </section>
+
+    <aside id="pageNav" class="page-nav" aria-label="页面导航">
+      <div class="page-nav-head">
+        <div>
+          <span>页面导航</span>
+          <strong><span id="pageNavCurrent">1</span>/<span id="pageNavTotal">415</span></strong>
+        </div>
+        <button type="button" id="pageNavToggle" class="page-nav-toggle" aria-label="收起页面导航" title="收起页面导航">‹</button>
+      </div>
+
+      <div class="page-nav-summary">
+        <div class="page-nav-summary-text">
+          <span>当前页</span>
+          <strong id="pageNavStatus">0 / 25</strong>
+        </div>
+        <div class="page-nav-track" aria-hidden="true">
+          <span id="pageNavFill"></span>
+        </div>
+      </div>
+
+      <div class="page-nav-legend" aria-label="页面状态说明">
+        <span><i class="page-dot current"></i>当前</span>
+        <span><i class="page-dot done"></i>完成</span>
+        <span><i class="page-dot key"></i>重点</span>
+      </div>
+
+      <div id="pageNavList" class="page-nav-list" role="list"></div>
+    </aside>
+
+        <section class="legend" aria-label="状态说明">
+          <span><i class="dot pending"></i>待复习</span>
+          <span><i class="dot focus"></i>重点</span>
+          <span><i class="dot mastered"></i>已掌握</span>
+        </section>
+
+        <section id="wordGrid" class="word-grid" aria-label="单词网格"></section>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <script src="toefl-random-words.js"></script>
+    <script src="vocab-core.js"></script>
+    <script src="toefl-app.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>
