@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#247c6d">
+    <meta name="theme-color" content="#f6f4ef">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="背单词">
@@ -34,6 +34,10 @@
           </div>
         </div>
 
+        <div class="topbar-actions">
+          <button type="button" id="mobilePanelToggle" class="mobile-panel-toggle" aria-expanded="false">统计与工具</button>
+        </div>
+
         <section class="stats" aria-label="学习统计">
           <div class="stat">
             <span class="stat-label">总词数</span>
@@ -60,7 +64,7 @@
             <button type="button" id="prevPage" class="icon-button" aria-label="上一页" title="上一页">‹</button>
             <label class="page-jump">
               <span>第</span>
-              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric" enterkeyhint="go">
               <span id="pageTotalText">/ 415 页</span>
             </label>
             <button type="button" id="nextPage" class="icon-button" aria-label="下一页" title="下一页">›</button>
@@ -69,6 +73,12 @@
           <div class="segmented" role="group" aria-label="筛选">
             <button type="button" id="filterAll" class="segment active" data-filter="all">全部</button>
             <button type="button" id="filterReview" class="segment" data-filter="review">待复习</button>
+          </div>
+
+          <div id="mobileProgressBadge" class="mobile-progress-badge" aria-hidden="true">
+            <span id="mobilePageProgress">0 / 25</span>
+            <span class="mobile-badge-dot">·</span>
+            <span id="mobileOverallProgress">0%</span>
           </div>
 
           <div class="actions" aria-label="学习操作">
@@ -159,6 +169,7 @@
     <script src="toefl-random-words.js"></script>
     <script src="vocab-core.js"></script>
     <script src="toefl-app.js"></script>
+    <script src="mobile.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

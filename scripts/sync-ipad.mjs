@@ -34,6 +34,7 @@ const DIST_FILES = [
   "toefl-app.js",
   "core-words.js",
   "toefl-random-words.js",
+  "mobile.js",
   "pwa.js",
   "sw.js",
   "manifest.webmanifest",
@@ -49,11 +50,13 @@ const JS_FILES_TO_SYNTAX_CHECK = [
   "ipad-pwa/vocab-core.js",
   "ipad-pwa/app.js",
   "ipad-pwa/toefl-app.js",
+  "ipad-pwa/mobile.js",
   "ipad-pwa/pwa.js",
   "ipad-pwa/sw.js",
   "ipad-pwa/dist/vocab-core.js",
   "ipad-pwa/dist/app.js",
   "ipad-pwa/dist/toefl-app.js",
+  "ipad-pwa/dist/mobile.js",
   "ipad-pwa/dist/pwa.js",
   "ipad-pwa/dist/sw.js"
 ];
@@ -124,8 +127,8 @@ function checkDomBindings() {
   const pairs = [
     ["index.html", ["vocab-core.js", "app.js"]],
     ["toefl.html", ["vocab-core.js", "toefl-app.js"]],
-    ["ipad-pwa/index.html", ["ipad-pwa/vocab-core.js", "ipad-pwa/app.js", "ipad-pwa/pwa.js"]],
-    ["ipad-pwa/toefl.html", ["ipad-pwa/vocab-core.js", "ipad-pwa/toefl-app.js", "ipad-pwa/pwa.js"]]
+    ["ipad-pwa/index.html", ["ipad-pwa/vocab-core.js", "ipad-pwa/app.js", "ipad-pwa/mobile.js", "ipad-pwa/pwa.js"]],
+    ["ipad-pwa/toefl.html", ["ipad-pwa/vocab-core.js", "ipad-pwa/toefl-app.js", "ipad-pwa/mobile.js", "ipad-pwa/pwa.js"]]
   ];
 
   for (const [htmlRel, scripts] of pairs) {

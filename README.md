@@ -1,15 +1,15 @@
 # 英语词汇学习工具
 
-一个纯离线、无构建依赖的英语词汇学习工具，支持本地 PC 浏览器双击使用，以及 iPad 端 PWA 主屏幕离线安装。
+一个纯离线、无构建依赖的英语词汇学习工具，支持本地 PC 浏览器双击使用，以及 iPad / 手机端 PWA 主屏幕离线安装。
 
 - **Mac / PC 原版**（根目录）：双击 `index.html` / `toefl.html` 直接使用，无需启动服务。
-- **iPad 离线版**（`ipad-pwa/`）：基于共享源码追加触摸响应式布局与 Service Worker 离线缓存，部署与排障见 [ipad-pwa/README.md](ipad-pwa/README.md)。
+- **iPad / 手机离线版**（`ipad-pwa/`）：基于共享源码追加平板与手机竖屏单手交互样式、Web App Manifest 与 Service Worker 离线缓存，部署与排障见 [ipad-pwa/README.md](ipad-pwa/README.md)。
 - **版本更新记录**：见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 快速开始
 
 - **PC 端**：保持根目录文件完整，直接用浏览器（推荐 Chrome / Safari）打开 `index.html`（雅思核心词）或 `toefl.html`（TOEFL 乱序词）。
-- **iPad 端**：通过部署后的固定 HTTPS 网址访问并添加到主屏幕离线使用，详见 [ipad-pwa/README.md](ipad-pwa/README.md)。
+- **iPad / 手机端**：通过部署后的固定 HTTPS 网址访问并添加到主屏幕离线使用，详见 [ipad-pwa/README.md](ipad-pwa/README.md)。
 
 ## 词表规模与来源
 

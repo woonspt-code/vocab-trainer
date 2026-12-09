@@ -1,14 +1,14 @@
-# iPad 离线版（PWA）
+# iPad / 手机离线版（PWA）
 
-本目录是项目面向 iPad / 移动端的 PWA 发布版本，与上级目录共享 `vocab-core.js`、`app.js`、`toefl-app.js`、`styles.css` 和两份词表，额外提供触摸响应式样式、Web App Manifest 与 Service Worker 离线缓存。
+本目录是项目面向 iPad 与手机（iOS / Android）的 PWA 发布版本，与上级目录共享 `vocab-core.js`、`app.js`、`toefl-app.js`、`styles.css` 和两份词表，额外提供平板/手机响应式单手布局、Web App Manifest 与 Service Worker 离线缓存。
 
 基础用法、词表规模、数据结构与双端迁移步骤见 [../README.md](../README.md)，版本历史见 [../CHANGELOG.md](../CHANGELOG.md)。
 
 ## 首次安装与离线验收
 
-1. 在 iPad 的 Safari 中打开部署后的固定 HTTPS 网址，并完成网站登录。
-2. 等待右上角状态显示 **「已可离线使用 · v4」**（表示全部 14 项运行资源已缓存）。
-3. 点击 Safari 分享菜单，选择 **「添加到主屏幕」**。
+1. 在 iPad 或手机的浏览器（iOS 推荐 Safari，Android 推荐 Chrome）中打开部署后的固定 HTTPS 网址，并完成网站登录。
+2. 等待右上角状态显示 **「已可离线使用 · v5」**（表示全部 15 项运行资源已缓存）。
+3. 点击浏览器分享/菜单按钮，选择 **「添加到主屏幕」**（或安装应用）。
 4. 从主屏幕打开一次，确认仍显示「已可离线使用」。
 5. 开启飞行模式，划掉应用后重新打开，检查雅思与 TOEFL 两个词表均可正常离线使用。
 
@@ -16,7 +16,7 @@
 
 ## 离线机制与更新方式
 
-- **安装与缓存**（`sw.js`）：一次性拉取全部 14 项运行资源（`cache: "reload"`、`redirect: "error"`），任一文件失败则中止安装并保留当前可用版本。
+- **安装与缓存**（`sw.js`）：一次性拉取全部 15 项运行资源（`cache: "reload"`、`redirect: "error"`），任一文件失败则中止安装并保留当前可用版本。
 - **路由与旧图标兼容**：在线上托管使用规范无后缀路径（`/` 对应 `index.html`，`/toefl` 对应 `toefl.html`）；旧书签或主屏幕图标访问 `/index.html`、`/toefl.html` 时会由 Service Worker 映射到对应缓存。
 - **状态检查与自愈**（`pwa.js`）：页面通过 `MessageChannel` 检查缓存完整性；若系统回收了部分缓存，联网点击右上角状态按钮会自动补全下载（并发去重、超时 25 秒）。
 - **版本更新**：新版本在后台下载，出现 **「离线可用 · 新版待启用」** 后，关闭该网址的所有标签页及主屏幕应用再重开即可生效。更新只清理旧资源缓存（`vocab-ipad-*`），不会清理 `localStorage` 中的学习记录。
@@ -26,10 +26,11 @@
 | 文件 | 作用 |
 | --- | --- |
 | `index.html` / `toefl.html` | iPad 版页面入口（含顶部词表切换栏、PWA 元信息、`data-default-nav-collapsed="true"`） |
-| `ipad.css` | 覆盖 `styles.css` 的移动端与 iPad 响应式样式（按视口宽度自适应 2–5 列、44px 最小触控高度、安全区域适配） |
+| `ipad.css` | 覆盖 `styles.css` 的平板与手机响应式样式（平板 4–5 列、手机 2 列首屏卡片、吸底单手翻页栏、底部抽屉生词本、安全区域适配） |
+| `mobile.js` | 手机端交互增强（统计与工具面板折叠、轻量进度胶囊同步、翻页/跳页自动回顶与聚焦选中页码） |
 | `manifest.webmanifest` | 主屏幕应用名称、图标与 `standalone` 启动配置 |
 | `pwa.js` | 注册 Service Worker、监听更新与检查离线缓存状态 |
-| `sw.js` | 离线资源缓存与请求拦截（当前版本 `v4`） |
+| `sw.js` | 离线资源缓存与请求拦截（当前版本 `v5`） |
 | `icons/` | 180 / 192 / 512 像素应用图标 |
 | `.openai/hosting.json` | OpenAI Sites 托管项目 ID 与 `dist` 目录配置（勿随意改动） |
 | `dist/` | 实际上传部署的静态产物目录 |
@@ -38,7 +39,7 @@
 
 1. 先在正在使用的设备上导出最新 JSON 备份。
 2. 修改源码（共享逻辑改根目录对应文件，iPad 专属样式/PWA 改本目录文件）。
-3. 若改动了任意离线运行文件，**必须递增 `sw.js` 中的 `CACHE_NAME` 版本号**（如 `v4` → `v5`）。
+3. 若改动了任意离线运行文件，**必须递增 `sw.js` 中的 `CACHE_NAME` 版本号**（如 `v5` → `v6`）。
 4. 在项目根目录执行同步与全项校验：
    ```sh
    node scripts/sync-ipad.mjs

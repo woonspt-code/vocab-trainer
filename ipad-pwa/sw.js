@@ -2,11 +2,11 @@
 
 // Bump the version whenever any cached file changes.
 const CACHE_PREFIX = "vocab-ipad-";
-const CACHE_NAME = CACHE_PREFIX + "v4";
+const CACHE_NAME = CACHE_PREFIX + "v5";
 const ASSETS = [
   "./", "./toefl", "./styles.css", "./ipad.css",
   "./vocab-core.js", "./app.js", "./toefl-app.js", "./core-words.js", "./toefl-random-words.js",
-  "./pwa.js", "./manifest.webmanifest", "./icons/icon-180.png",
+  "./mobile.js", "./pwa.js", "./manifest.webmanifest", "./icons/icon-180.png",
   "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 const URLS = ASSETS.map(path => new URL(path, self.registration.scope).href);

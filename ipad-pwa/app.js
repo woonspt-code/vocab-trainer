@@ -363,7 +363,10 @@
     if (!elements.customBookDialog.open) {
       elements.customBookDialog.showModal();
     }
-    elements.customWordInput.focus();
+    var isCompactMobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
+    if (!isCompactMobile) {
+      elements.customWordInput.focus();
+    }
   }
 
   function closeCustomBook() {

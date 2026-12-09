@@ -550,7 +550,7 @@
       if (typeof document.querySelector === "function") {
         var themeColorMeta = document.querySelector("meta[name=\"theme-color\"]");
         if (themeColorMeta) {
-          themeColorMeta.setAttribute("content", state.theme === "dark" ? "#151716" : "#247c6d");
+          themeColorMeta.setAttribute("content", state.theme === "dark" ? "#151716" : "#f6f4ef");
         }
       }
     }
