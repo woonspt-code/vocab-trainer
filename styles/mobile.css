@@ -1,297 +1,191 @@
-/* Mobile phone layout (<= 600px) */
+/* Phone layout (<= 600px): thumb-driven 2-column flash-sheet */
 
 @media (max-width: 600px) {
-  body,
-  body.toefl-page,
-  body.nav-collapsed {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
   }
 
+  /* ---------- Row 1: compact single-line app bar ---------- */
+
   .app-bar {
-    width: calc(100% - 24px);
-    padding: 6px 0;
-    gap: 8px;
-    flex-wrap: nowrap;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    gap: 6px;
   }
 
   .book-switcher {
-    gap: 4px;
-    flex-wrap: nowrap;
+    gap: 2px;
     min-width: 0;
   }
 
   .book-switcher a {
-    min-height: 40px;
-    padding: 0 8px;
-    font-size: 15px;
-    white-space: nowrap;
-  }
-
-  .offline-check {
-    min-height: 36px;
-    padding: 0 10px;
-    font-size: 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .app-shell {
-    width: calc(100% - 24px);
-    padding: 10px 0 18px;
-  }
-
-  .topbar {
-    gap: 10px;
-    margin-bottom: 10px;
-    align-items: center;
-  }
-
-  .brand {
-    flex: 1 1 auto;
-    min-width: 0;
-    gap: 0;
-  }
-
-  .brand-mark,
-  .brand p {
-    display: none;
-  }
-
-  h1 {
-    font-size: 22px;
-    line-height: 1.2;
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .custom-book-open {
-    min-width: auto;
-    min-height: 38px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 7px;
     font-size: 14px;
-    border-radius: var(--radius-md);
   }
 
-  .mobile-panel-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    padding: 0 12px;
-    border-radius: var(--radius-md);
-    font-size: 14px;
-    font-weight: 600;
-    background: var(--surface);
-    color: var(--text);
-    white-space: nowrap;
+  .book-switcher a[aria-current]::after {
+    left: 7px;
+    right: 7px;
   }
 
-  body.mobile-panel-open .mobile-panel-toggle {
-    border-color: var(--accent);
-    background: var(--surface-soft);
-    color: var(--accent-strong);
-  }
-
-  /* Collapse secondary panels by default on phones so word cards appear immediately. */
-  body:not(.mobile-panel-open) .stats,
-  body:not(.mobile-panel-open) .actions,
-  body:not(.mobile-panel-open) .progress-panel,
-  body:not(.mobile-panel-open) .page-nav {
-    display: none;
-  }
-
-  .stats {
+  .app-bar-actions {
     gap: 6px;
   }
 
-  .stat {
-    padding: 8px 6px;
-    text-align: center;
+  .offline-check {
+    min-width: 28px;
+    min-height: 34px;
+    padding: 0 6px;
   }
 
-  .stat-label {
-    font-size: 11px;
-    margin-bottom: 2px;
+  /* Keep status text for screen readers/tooltips; display a clean status dot in the tight phone bar. */
+  .offline-check #offlineStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
-  .stat strong {
-    font-size: 18px;
+  .custom-book-open,
+  .tools-sheet-open {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .label-wide {
+    display: none;
+  }
+
+  /* ---------- Row 2: filter, IELTS mode pills, inline page count ---------- */
+
+  .app-shell {
+    width: 100%;
+    padding: 6px 12px 14px;
+  }
+
+  .workspace {
+    gap: 10px;
   }
 
   .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 2px 0 9px;
+    margin-bottom: 0;
   }
 
-  .toolbar > .segmented {
-    justify-self: start;
-    padding: 3px;
-    border-radius: var(--radius-md);
+  .toolbar .segmented {
+    flex-shrink: 0;
+    padding: 2px;
   }
 
-  .toolbar > .segmented .segment {
-    min-height: 36px;
-    padding: 0 12px;
-    font-size: 14px;
-    border-radius: 7px;
-  }
-
-  .mobile-progress-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    padding: 0 10px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--muted);
+  .toolbar .segment {
+    min-height: 32px;
+    padding: 0 9px;
     font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  #mobilePageProgress {
-    color: var(--text);
-    font-weight: 700;
-  }
-
-  .actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 2px;
-  }
-
-  .actions button {
-    min-height: 42px;
-    padding: 0 10px;
-    font-size: 14px;
-    border-radius: var(--radius-md);
-    justify-content: center;
-  }
-
-  .actions .theme-toggle {
-    grid-column: 1 / -1;
-  }
-
-  .progress-panel {
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .progress-item,
-  .progress-metric {
-    min-height: 58px;
-    padding: 10px;
-  }
-
-  .progress-head {
-    margin-bottom: 8px;
-  }
-
-  .progress-head strong,
-  .progress-metric strong {
-    font-size: 16px;
   }
 
   .quick-actions {
-    margin: 10px 0 0;
-    gap: 8px;
-    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
   }
 
   .quick-action-button {
-    flex: 1 1 0;
-    min-height: 40px;
-    padding: 0 10px;
-    font-size: 14px;
-    border-radius: var(--radius-md);
-    white-space: nowrap;
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 13px;
   }
 
-  .page-nav,
-  .page-nav.collapsed {
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: var(--radius-md);
+  .shuffle-inline {
+    display: none;
   }
 
-  .legend {
-    margin: 8px 0 10px;
-    gap: 12px;
+  .toolbar-meta {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .page-count-inline {
     font-size: 12px;
   }
 
   .special-mode-notice {
-    margin: 0 0 10px;
-    padding: 10px 12px;
-    gap: 8px 12px;
-    border-radius: var(--radius-md);
-  }
-
-  .special-mode-notice strong {
-    font-size: 17px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 10px;
   }
 
   .special-mode-notice p {
-    font-size: 13px;
-    line-height: 1.4;
+    flex-basis: 100%;
+    font-size: 12px;
   }
 
   .special-mode-undo {
-    min-height: 38px;
-    padding: 0 12px;
-    font-size: 14px;
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 13px;
   }
+
+  /* ---------- 2-column high-density left-aligned word cards ---------- */
 
   .word-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
   .word-card {
-    min-height: 82px;
-    padding: 16px 10px 26px;
-    border-radius: var(--radius-lg);
-    font-size: clamp(16px, 4.3vw, 18px);
-    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 62px;
+    padding: 12px 28px 12px 14px;
+    text-align: left;
+    font-size: 17px;
+    line-height: 1.22;
+    border-radius: var(--radius-md);
   }
 
-  .word-card::after {
-    right: 9px;
-    bottom: 6px;
-    font-size: 11px;
+  .word-grid.special-grid .word-card {
+    min-height: 64px;
   }
 
-  .word-card.mastered::before {
-    left: 9px;
-    top: 8px;
-    width: 12px;
-    height: 7px;
+  .word-card.long {
+    font-size: 15.5px;
+  }
+
+  .word-card.xlong {
+    font-size: 14.5px;
+  }
+
+  .word-card.focus[data-page-label] {
+    padding-top: 20px;
+    padding-bottom: 10px;
   }
 
   .word-card.focus[data-page-label]::before {
-    left: 9px;
     top: 6px;
-    font-size: 11px;
+    left: 13px;
+  }
+
+  .word-card.mastered::after {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-60%) rotate(-45deg);
   }
 
   .empty-cell {
     display: none;
   }
 
-  /* Thumb-friendly fixed bottom pager bar for one-handed phone use. */
+  /* ---------- Bottom thumb dock (pager) ---------- */
+
   .pager {
     position: fixed;
     left: 0;
@@ -299,80 +193,103 @@
     bottom: 0;
     z-index: 30;
     display: grid;
-    grid-template-columns: minmax(56px, 1fr) auto minmax(56px, 1fr);
+    grid-template-columns: minmax(60px, 1fr) auto minmax(60px, 1fr);
     align-items: center;
     gap: 10px;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
   }
 
   .pager .icon-button {
     width: 100%;
     min-height: 44px;
     border-radius: var(--radius-md);
-    font-size: 26px;
-    background: var(--surface-soft);
+    background: var(--surface);
+    font-size: 24px;
   }
 
   .page-jump {
     justify-content: center;
-    gap: 6px;
-    font-size: 14px;
+    gap: 5px;
+    font-size: 13px;
   }
 
-  .page-jump input {
-    width: 58px;
-    height: 42px;
-    min-height: 42px;
+  .page-jump-prefix {
+    display: none;
+  }
+
+  .toolbar .page-jump input {
+    width: 54px;
+    height: 40px;
+    min-height: 40px;
     border-radius: var(--radius-md);
-    font-weight: 700;
   }
 
-  /* Floating toast so status messages are visible anywhere on long pages. */
+  /* ---------- Floating status toast above dock ---------- */
+
   .message {
     position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
     z-index: 40;
+    justify-content: center;
     min-height: 0;
-    margin: 0;
-    padding: 10px 14px;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--text) 92%, transparent);
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    background: var(--ink);
     color: var(--bg);
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    pointer-events: none;
+    font-size: 13px;
+    box-shadow: var(--shadow-float);
   }
 
   .message:empty {
     display: none;
   }
 
-  /* iOS bottom-sheet style custom wordbook dialog. */
+  .message-action {
+    color: var(--bg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .message-action:hover {
+    background: color-mix(in srgb, var(--bg) 16%, transparent);
+  }
+
+  /* ---------- Bottom sheets (Tools & Custom Wordbook) ---------- */
+
+  .tools-dialog,
   .custom-book-dialog {
     width: 100%;
     max-width: 100%;
-    height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - 12px));
+    height: min(88dvh, calc(100dvh - env(safe-area-inset-top) - 12px));
     max-height: none;
     margin: auto 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
     border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-    border-left: 0;
-    border-right: 0;
-    border-bottom: 0;
     overflow: hidden;
   }
 
   .custom-book-dialog[open] {
     display: flex;
     flex-direction: column;
+  }
+
+  .tools-sheet {
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .sheet-shuffle-proxy {
+    display: inline-flex;
+  }
+
+  .tools-theme-toggle {
+    grid-column: 1 / -1;
   }
 
   .custom-book {
@@ -386,108 +303,49 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .custom-book-head h2 {
-    font-size: 20px;
-  }
-
-  .custom-book-stats {
-    gap: 8px;
-  }
-
-  .custom-book-stats div {
-    padding: 8px 10px;
-    text-align: center;
-  }
-
-  .custom-book-stats span {
-    font-size: 12px;
-    margin-bottom: 2px;
-  }
-
-  .custom-book-stats strong {
-    font-size: 18px;
-  }
-
   .custom-book-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .custom-book-tools > input {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
   }
 
   .custom-book-tools .segmented {
-    grid-column: 1 / -1;
     width: 100%;
-    justify-content: stretch;
   }
 
   .custom-book-tools .segmented .segment {
     flex: 1 1 0;
     min-height: 36px;
-    padding: 0 8px;
-    font-size: 14px;
-  }
-
-  .custom-sort {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    justify-content: space-between;
   }
 
   .custom-sort select {
-    flex: 1 1 auto;
-    min-width: 0;
+    width: 100%;
   }
 
   .custom-word-list {
     flex: 1 1 180px;
     min-height: 160px;
     max-height: none;
-    align-content: start;
   }
 
-  .custom-word-item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-    min-height: 50px;
-    padding: 8px 10px;
-  }
-
-  .custom-word-item strong {
-    font-size: 16px;
-  }
-
-  .custom-word-actions {
-    gap: 6px;
-  }
-
-  .custom-word-actions button {
-    min-height: 36px;
-    padding: 0 10px;
-    font-size: 13px;
-  }
-
-  .custom-pagination {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .custom-pagination button {
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 14px;
-  }
-
-  .custom-pagination strong {
-    min-width: 0;
-    font-size: 13px;
+  .custom-book-foot {
+    justify-content: space-between;
   }
 }
 
-@media (max-width: 340px) {
-  .custom-word-item {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 360px) {
+  .book-switcher a {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+
+  .custom-book-open,
+  .tools-sheet-open {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .toolbar .segment,
+  .quick-action-button {
+    padding: 0 7px;
+    font-size: 12px;
   }
 }

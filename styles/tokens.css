@@ -1,41 +1,70 @@
+/*
+ * Design tokens: "Quiet Lexicon" — cool archival paper, Prussian ink, amber highlighter.
+ * The only colour/typography source for every layer. vocab-core.js reads --theme-color.
+ */
 :root {
   color-scheme: light;
-  --theme-color: #f6f4ef;
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --surface-soft: #eef3f1;
-  --text: #1d2529;
-  --muted: #68757c;
-  --line: #d9dedb;
-  --accent: #247c6d;
-  --accent-strong: #125a50;
+  --theme-color: #f2f4f7;
+  --bg: #f2f4f7;
+  --surface: #fcfdfe;
+  --surface-raised: #ffffff;
+  --surface-recessed: #e6ebf0;
+  --ink: #17202a;
+  --ink-muted: #5c6876;
+  --ink-faint: #8792a0;
+  --line: #d5dce4;
+  --line-strong: #b8c2cd;
+  --accent: #1e4e79;
+  --accent-strong: #163b5c;
   --accent-ink: #ffffff;
-  --focus: #f0b33a;
-  --focus-ink: #2d2208;
-  --mastered: #dfe5e2;
-  --shadow: 0 16px 42px rgba(27, 37, 42, 0.1);
-  --radius-sm: 8px;
-  --radius-md: 10px;
+  --accent-soft: #e2eaf3;
+  --book: var(--accent);
+  --focus-bg: #fef6df;
+  --focus-bar: #c87a12;
+  --focus-ink: #5a3406;
+  --danger: #a3361f;
+  --scrim: rgba(23, 32, 42, 0.32);
+  --shadow-float: 0 1px 2px rgba(23, 32, 42, 0.06), 0 12px 32px rgba(23, 32, 42, 0.14);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
   --radius-lg: 12px;
-  --radius-sheet: 16px;
-  --font-desktop: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
-  --font-touch: -apple-system, BlinkMacSystemFont, "PingFang SC", Arial, sans-serif;
+  --radius-sheet: 14px;
+
+  --font-word: "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.toefl-page {
+  --book: #6a3548;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --theme-color: #151716;
-  --bg: #151716;
-  --surface: #202523;
-  --surface-soft: #29312e;
-  --text: #eef3ef;
-  --muted: #a8b5af;
-  --line: #3b4541;
-  --accent: #66c6b3;
-  --accent-strong: #8dd8c9;
-  --accent-ink: #10221e;
-  --focus: #e3ad46;
-  --focus-ink: #241904;
-  --mastered: #2d3431;
-  --shadow: 0 16px 42px rgba(0, 0, 0, 0.26);
+  --theme-color: #11151b;
+  --bg: #11151b;
+  --surface: #1b222c;
+  --surface-raised: #202833;
+  --surface-recessed: #151a21;
+  --ink: #e5ebf2;
+  --ink-muted: #8d9aab;
+  --ink-faint: #677486;
+  --line: #2b3440;
+  --line-strong: #3b4655;
+  --accent: #6ea6db;
+  --accent-strong: #94c0ea;
+  --accent-ink: #0d1824;
+  --accent-soft: #1e2d3e;
+  --focus-bg: #292216;
+  --focus-bar: #df9f3e;
+  --focus-ink: #f3d8a2;
+  --danger: #e38a72;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .toefl-page {
+  --book: #c98299;
 }

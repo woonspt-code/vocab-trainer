@@ -1,157 +1,237 @@
 /* Desktop (PC / Mac standalone HTML) layout */
 
-body {
-  padding-left: 184px;
-  padding-right: 132px;
-  font-family: var(--font-desktop);
+:root {
+  --rail-width: 168px;
 }
 
-body.toefl-page {
-  padding-right: 16px;
+body {
+  padding-left: var(--rail-width);
 }
 
 body.nav-collapsed {
-  padding-left: 88px;
+  --rail-width: 52px;
 }
 
-.workspace {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
+/* ---------- Docked left page-index rail ---------- */
 
 .page-nav {
   position: fixed;
-  left: 16px;
-  top: 24px;
-  bottom: 24px;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
   display: flex;
   flex-direction: column;
-  width: 152px;
-  margin: 0;
-  padding: 12px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-  z-index: 20;
+  gap: 10px;
+  width: var(--rail-width);
+  padding: 14px 12px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.page-nav-bar {
+  margin-top: -2px;
+}
+
+.page-nav-bar .meter-fill {
+  background: var(--book);
+}
+
+.page-nav-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-right: 2px;
 }
 
 .page-nav.collapsed {
-  width: 64px;
-  bottom: auto;
-  padding: 8px 6px;
+  align-items: center;
+  padding: 12px 6px;
 }
 
 .page-nav.collapsed .page-nav-head {
-  display: grid;
-  justify-items: center;
-  margin-bottom: 0;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.page-nav.collapsed .page-nav-head > div > span {
+.page-nav.collapsed .page-nav-title {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.page-nav.collapsed .page-nav-label,
+.page-nav.collapsed .page-nav-legend,
+.page-nav.collapsed .page-nav-list {
   display: none;
 }
 
-.page-nav.collapsed .page-nav-head strong {
+.page-nav.collapsed .page-nav-count {
   font-size: 12px;
-  white-space: nowrap;
 }
 
-.quick-actions {
-  position: fixed;
-  right: 16px;
-  top: 24px;
-  display: grid;
-  width: 104px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-  z-index: 20;
+.page-nav.collapsed .page-nav-bar {
+  width: 100%;
+  margin-top: 4px;
 }
+
+/* ---------- Main workbench ---------- */
+
+.app-shell {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.book-switcher a {
+  min-height: 38px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.custom-book-open {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.custom-book-open:hover {
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 75%, var(--surface));
+}
+
+.workspace {
+  display: grid;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.toolbar-left,
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Fit all 5 rows comfortably on 1280x800 and 1440x900 screens without scrolling. */
+.word-card,
+.empty-cell {
+  min-height: clamp(92px, calc((100vh - 216px) / 5), 124px);
+}
+
+.word-grid.special-grid .word-card {
+  min-height: 96px;
+}
+
+/* ---------- Narrow desktop windows ---------- */
 
 @media (max-width: 1120px) {
   .topbar {
     flex-wrap: wrap;
-    gap: 16px;
+    row-gap: 10px;
   }
 
   .stats {
-    min-width: 0;
-    flex: 1 1 360px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .toolbar {
-    grid-template-columns: auto 1fr;
-  }
-
-  .toolbar > .segmented {
-    justify-self: end;
-  }
-
-  .actions {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
-
-  .progress-panel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    order: 3;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
+  .app-shell {
+    width: calc(100% - 32px);
+  }
+
   .word-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 
-  .custom-book-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .word-card {
+    padding: 12px 8px;
+    font-size: 18px;
   }
 
-  .custom-book-tools > input {
-    grid-column: 1 / -1;
+  .word-card.long {
+    font-size: 16px;
+  }
+
+  .word-card.xlong {
+    font-size: 14.5px;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   body,
-  body.toefl-page,
   body.nav-collapsed {
     padding-left: 0;
-    padding-right: 0;
   }
 
   .page-nav,
   .page-nav.collapsed {
     position: static;
-    width: min(1180px, calc(100% - 32px));
-    margin: 16px auto 0;
-    bottom: auto;
-    display: block;
-    padding: 12px;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    align-items: stretch;
+  }
+
+  .page-nav.collapsed .page-nav-head {
+    flex-direction: row;
+  }
+
+  .page-nav.collapsed .page-nav-title {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .page-nav.collapsed .page-nav-label {
+    display: inline;
+  }
+
+  .page-nav.collapsed .page-nav-bar {
+    display: none;
   }
 
   .page-nav-list {
-    flex: none;
-    max-height: 160px;
-    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-  }
-
-  .quick-actions {
-    position: static;
-    width: min(1180px, calc(100% - 32px));
-    margin: 12px auto 0;
-    display: flex;
-    flex-wrap: wrap;
+    max-height: 148px;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   }
 
   .word-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+  }
+
+  .word-card,
+  .empty-cell {
+    min-height: 84px;
   }
 }

@@ -2,7 +2,7 @@
 
 // Bump the version whenever any cached file changes.
 const CACHE_PREFIX = "vocab-ipad-";
-const CACHE_NAME = CACHE_PREFIX + "v6";
+const CACHE_NAME = CACHE_PREFIX + "v7";
 const ASSETS = [
   "./", "./toefl",
   "./styles/tokens.css", "./styles/base.css", "./styles/tablet.css", "./styles/mobile.css",

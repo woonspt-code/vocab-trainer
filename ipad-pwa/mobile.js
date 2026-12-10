@@ -4,16 +4,18 @@
   var MOBILE_QUERY = "(max-width: 600px)";
   var REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-  var panelToggle = document.getElementById("mobilePanelToggle");
-  var mobilePageProgress = document.getElementById("mobilePageProgress");
-  var mobileOverallProgress = document.getElementById("mobileOverallProgress");
-  var pageProgressText = document.getElementById("pageProgressText");
-  var overallProgressText = document.getElementById("overallProgressText");
+  var toolsDialog = document.getElementById("toolsDialog");
+  var toolsOpen = document.getElementById("toolsSheetOpen");
+  var toolsClose = document.getElementById("toolsSheetClose");
+  var shuffleProxy = document.getElementById("sheetShuffleProxy");
+  var shufflePage = document.getElementById("shufflePage");
+  var clearPage = document.getElementById("clearPage");
+  var exportData = document.getElementById("exportData");
   var pageInput = document.getElementById("pageInput");
   var pageNavList = document.getElementById("pageNavList");
 
   var mobileMedia = window.matchMedia ? window.matchMedia(MOBILE_QUERY) : null;
-  var panelOpen = false;
+  var backdropPointerDown = false;
 
   function isMobileViewport() {
     return mobileMedia ? mobileMedia.matches : window.innerWidth <= 600;
@@ -23,17 +25,8 @@
     return Boolean(window.matchMedia && window.matchMedia(REDUCED_MOTION_QUERY).matches);
   }
 
-  function setPanelOpen(nextOpen) {
-    panelOpen = Boolean(nextOpen) && isMobileViewport();
-    document.body.classList.toggle("mobile-panel-open", panelOpen);
-    if (panelToggle) {
-      panelToggle.textContent = panelOpen ? "收起工具" : "统计与工具";
-      panelToggle.setAttribute("aria-expanded", String(panelOpen));
-    }
-  }
-
   function scrollToTopOnMobile() {
-    if (!isMobileViewport() || window.scrollY <= 80) {
+    if (!isMobileViewport() || window.scrollY <= 60) {
       return;
     }
     try {
@@ -46,32 +39,91 @@
     }
   }
 
-  function updateProgressBadge(pageText, overallText) {
-    if (mobilePageProgress && pageText) {
-      mobilePageProgress.textContent = "本页 " + pageText;
-    }
-    if (mobileOverallProgress && overallText) {
-      mobileOverallProgress.textContent = "总 " + overallText;
+  function syncShuffleProxy() {
+    if (shuffleProxy && shufflePage) {
+      shuffleProxy.disabled = Boolean(shufflePage.disabled);
+      shuffleProxy.title = shufflePage.title || "";
     }
   }
 
-  if (panelToggle) {
-    panelToggle.addEventListener("click", function () {
-      setPanelOpen(!panelOpen);
+  function scrollActivePageIntoView() {
+    if (!pageNavList) {
+      return;
+    }
+    var active = pageNavList.querySelector(".page-nav-button.active");
+    if (!active) {
+      return;
+    }
+    var targetTop = active.offsetTop - Math.max((pageNavList.clientHeight - active.offsetHeight) / 2, 0);
+    pageNavList.scrollTop = Math.max(targetTop, 0);
+  }
+
+  function openToolsSheet() {
+    if (!toolsDialog) {
+      return;
+    }
+    syncShuffleProxy();
+    if (!toolsDialog.open) {
+      toolsDialog.showModal();
+    }
+    window.requestAnimationFrame(scrollActivePageIntoView);
+  }
+
+  function closeToolsSheet() {
+    if (toolsDialog && toolsDialog.open) {
+      toolsDialog.close();
+    }
+  }
+
+  if (toolsOpen) {
+    toolsOpen.addEventListener("click", openToolsSheet);
+  }
+
+  if (toolsClose) {
+    toolsClose.addEventListener("click", closeToolsSheet);
+  }
+
+  if (toolsDialog) {
+    toolsDialog.addEventListener("pointerdown", function (event) {
+      backdropPointerDown = event.target === toolsDialog;
+    });
+    toolsDialog.addEventListener("click", function (event) {
+      if (backdropPointerDown && event.target === toolsDialog) {
+        closeToolsSheet();
+      }
+      backdropPointerDown = false;
     });
   }
 
-  if (mobileMedia) {
-    var handleViewportChange = function (event) {
-      if (!event.matches && panelOpen) {
-        setPanelOpen(false);
+  if (shuffleProxy && shufflePage) {
+    shuffleProxy.addEventListener("click", function () {
+      if (shufflePage.disabled) {
+        return;
       }
-    };
-    if (typeof mobileMedia.addEventListener === "function") {
-      mobileMedia.addEventListener("change", handleViewportChange);
-    } else if (typeof mobileMedia.addListener === "function") {
-      mobileMedia.addListener(handleViewportChange);
-    }
+      closeToolsSheet();
+      shufflePage.click();
+    });
+  }
+
+  if (clearPage) {
+    clearPage.addEventListener("click", function () {
+      closeToolsSheet();
+    });
+  }
+
+  if (exportData) {
+    exportData.addEventListener("click", function () {
+      closeToolsSheet();
+    });
+  }
+
+  if (pageNavList) {
+    pageNavList.addEventListener("click", function (event) {
+      if (event.target.closest("[data-page]")) {
+        closeToolsSheet();
+        scrollToTopOnMobile();
+      }
+    });
   }
 
   if (pageInput) {
@@ -89,38 +141,7 @@
     });
   }
 
-  if (pageNavList) {
-    pageNavList.addEventListener("click", function (event) {
-      if (!isMobileViewport()) {
-        return;
-      }
-      if (event.target.closest("[data-page]")) {
-        setPanelOpen(false);
-        scrollToTopOnMobile();
-      }
-    });
-  }
-
-  document.addEventListener("vocab:stats", function (event) {
-    var detail = event && event.detail;
-    if (!detail) {
-      return;
-    }
-    updateProgressBadge(
-      detail.pageMasteredCount + " / " + detail.pageWordCount,
-      detail.overallPercent + "%"
-    );
-  });
-
   document.addEventListener("vocab:pagechange", function () {
     scrollToTopOnMobile();
   });
-
-  // Initial badge sync (VocabCore initializes before mobile.js executes).
-  if (pageProgressText || overallProgressText) {
-    updateProgressBadge(
-      pageProgressText ? pageProgressText.textContent : "",
-      overallProgressText ? overallProgressText.textContent : ""
-    );
-  }
 }());

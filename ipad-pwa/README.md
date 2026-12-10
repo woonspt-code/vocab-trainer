@@ -7,7 +7,7 @@
 ## 首次安装与离线验收
 
 1. 在 iPad 或手机的浏览器（iOS 推荐 Safari，Android 推荐 Chrome）中打开部署后的固定 HTTPS 网址，并完成网站登录。
-2. 等待右上角状态显示 **「已可离线使用 · v6」**（表示全部 17 项运行资源已缓存）。
+2. 等待右上角离线状态圆点变绿并显示 **「已离线」**（点击或悬停可查看版本 `v7`，表示全部 17 项运行资源已缓存）。
 3. 点击浏览器分享/菜单按钮，选择 **「添加到主屏幕」**（或安装应用）。
 4. 从主屏幕打开一次，确认仍显示「已可离线使用」。
 5. 开启飞行模式，划掉应用后重新打开，检查雅思与 TOEFL 两个词表均可正常离线使用。
@@ -26,10 +26,10 @@
 | 文件 | 作用 |
 | --- | --- |
 | `index.html` / `toefl.html` | PWA 页面入口（加载 `styles/tokens.css`、`base.css`、`tablet.css`、`mobile.css`，含词表切换栏、PWA 元信息、`data-default-nav-collapsed="true"`） |
-| `mobile.js` | 手机端交互增强（通过 `vocab:stats` / `vocab:pagechange` 事件同步进度胶囊与翻页回顶、控制统计与工具面板折叠、聚焦选中页码） |
+| `mobile.js` | 触摸端交互增强（管理「目录与工具」抽屉、页码定位与翻页回顶、页码输入全选） |
 | `manifest.webmanifest` | 主屏幕应用名称、图标与 `standalone` 启动配置 |
 | `pwa.js` | 注册 Service Worker、监听更新与检查离线缓存状态 |
-| `sw.js` | 离线资源缓存与请求拦截（当前版本 `v6`） |
+| `sw.js` | 离线资源缓存与请求拦截（当前版本 `v7`） |
 | `icons/` | 180 / 192 / 512 像素应用图标 |
 | `.openai/hosting.json` | OpenAI Sites 托管项目 ID 与 `dist` 目录配置（勿随意改动） |
 | `dist/` | 实际上传部署的静态产物目录 |
