@@ -228,6 +228,7 @@
     viewMode = VIEW_FOCUS;
     lastRemovedFocusWord = null;
     app.render();
+    app.emitPageChange("mode");
   }
 
   function enterRandomMode() {
@@ -235,6 +236,7 @@
     lastRemovedFocusWord = null;
     randomWordIds = Core.shuffleArray(app.getReviewableWordIds()).slice(0, app.PAGE_SIZE);
     app.render();
+    app.emitPageChange("mode");
   }
 
   function exitSpecialMode() {
@@ -242,6 +244,7 @@
     randomWordIds = [];
     lastRemovedFocusWord = null;
     app.render();
+    app.emitPageChange("mode");
   }
 
   function undoLastFocusRemoval() {

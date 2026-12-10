@@ -78,22 +78,27 @@ vocab/
 ├── CHANGELOG.md              # 版本变更与优化记录
 ├── index.html                # 雅思核心词页面（PC 版）
 ├── toefl.html                # TOEFL 乱序词页面（PC 版）
-├── vocab-core.js             # 共享核心逻辑（状态、稀疏存储、增量渲染、导入导出、多标签同步）
+├── vocab-core.js             # 共享核心逻辑（状态、稀疏存储、增量渲染、导入导出、多标签同步、自定义事件）
 ├── app.js                    # 雅思专属扩展（生词本、重点汇总、随机刷题）
 ├── toefl-app.js              # TOEFL 页面配置入口
-├── styles.css                # 共用基础样式与桌面窄屏断点
+├── styles/
+│   ├── tokens.css            # 视觉变量与深浅主题色板（唯一设计 Token 源）
+│   ├── base.css              # 跨端共享组件基础样式
+│   ├── desktop.css           # 电脑端专属布局与桌面窄屏断点
+│   ├── tablet.css            # 平板（iPad）专属触摸布局
+│   └── mobile.css            # 手机端专属竖屏单手布局
 ├── core-words.js             # 雅思核心词表
 ├── toefl-random-words.js     # TOEFL 乱序词表
 ├── scripts/
-│   ├── sync-ipad.mjs         # 同步共享源码到 ipad-pwa/ 与 dist/ 并执行全项校验
-│   └── preview-ipad.mjs      # iPad 版无后缀路由本地预览服务
-└── ipad-pwa/                 # iPad 离线版与发布目录（详见 ipad-pwa/README.md）
+│   ├── sync-ipad.mjs         # 从根目录单一真源与 ipad-pwa/ 装配 dist/ 并执行全项校验
+│   └── preview-ipad.mjs      # PWA 无后缀路由本地预览服务
+└── ipad-pwa/                 # PWA 专属入口、离线脚本与发布目录（详见 ipad-pwa/README.md）
 ```
 
 常用维护命令（需本机安装 Node.js，零第三方依赖）：
 
 ```sh
-# 修改根目录或 ipad-pwa/ 源码后，同步到 ipad-pwa/ 与 dist/ 并做全项校验
+# 修改根目录或 ipad-pwa/ 源码后，装配 dist/ 并做全项校验
 node scripts/sync-ipad.mjs
 
 # 仅执行只读校验（语法、DOM ID、资源引用、sw.js 清单、dist 一致性）

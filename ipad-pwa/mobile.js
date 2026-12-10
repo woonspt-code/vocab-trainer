@@ -9,8 +9,6 @@
   var mobileOverallProgress = document.getElementById("mobileOverallProgress");
   var pageProgressText = document.getElementById("pageProgressText");
   var overallProgressText = document.getElementById("overallProgressText");
-  var prevPage = document.getElementById("prevPage");
-  var nextPage = document.getElementById("nextPage");
   var pageInput = document.getElementById("pageInput");
   var pageNavList = document.getElementById("pageNavList");
 
@@ -48,12 +46,12 @@
     }
   }
 
-  function syncProgressBadge() {
-    if (mobilePageProgress && pageProgressText) {
-      mobilePageProgress.textContent = "本页 " + pageProgressText.textContent;
+  function updateProgressBadge(pageText, overallText) {
+    if (mobilePageProgress && pageText) {
+      mobilePageProgress.textContent = "本页 " + pageText;
     }
-    if (mobileOverallProgress && overallProgressText) {
-      mobileOverallProgress.textContent = "总 " + overallProgressText.textContent;
+    if (mobileOverallProgress && overallText) {
+      mobileOverallProgress.textContent = "总 " + overallText;
     }
   }
 
@@ -76,14 +74,6 @@
     }
   }
 
-  if (prevPage) {
-    prevPage.addEventListener("click", scrollToTopOnMobile);
-  }
-
-  if (nextPage) {
-    nextPage.addEventListener("click", scrollToTopOnMobile);
-  }
-
   if (pageInput) {
     pageInput.addEventListener("focus", function () {
       if (!isMobileViewport()) {
@@ -96,10 +86,6 @@
           // Ignore browsers that reject selection on numeric inputs.
         }
       }, 0);
-    });
-
-    pageInput.addEventListener("change", function () {
-      scrollToTopOnMobile();
     });
   }
 
@@ -115,23 +101,26 @@
     });
   }
 
-  ["#focusModeButton", "#randomModeButton", "#exitSpecialModeButton"].forEach(function (selector) {
-    var button = document.querySelector(selector);
-    if (button) {
-      button.addEventListener("click", scrollToTopOnMobile);
+  document.addEventListener("vocab:stats", function (event) {
+    var detail = event && event.detail;
+    if (!detail) {
+      return;
     }
+    updateProgressBadge(
+      detail.pageMasteredCount + " / " + detail.pageWordCount,
+      detail.overallPercent + "%"
+    );
   });
 
-  syncProgressBadge();
+  document.addEventListener("vocab:pagechange", function () {
+    scrollToTopOnMobile();
+  });
 
-  if (typeof MutationObserver === "function") {
-    var observer = new MutationObserver(syncProgressBadge);
-    var observerConfig = { childList: true, characterData: true, subtree: true };
-    if (pageProgressText) {
-      observer.observe(pageProgressText, observerConfig);
-    }
-    if (overallProgressText) {
-      observer.observe(overallProgressText, observerConfig);
-    }
+  // Initial badge sync (VocabCore initializes before mobile.js executes).
+  if (pageProgressText || overallProgressText) {
+    updateProgressBadge(
+      pageProgressText ? pageProgressText.textContent : "",
+      overallProgressText ? overallProgressText.textContent : ""
+    );
   }
 }());

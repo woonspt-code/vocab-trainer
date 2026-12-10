@@ -1,5 +1,23 @@
 # 更新记录
 
+## v6（2026-12-10）
+
+三端（PC / iPad / 手机）零视觉变化架构重构，为后续多分支独立 UI 设计与统一维护打好基础。
+
+### CSS 分层隔离
+- 将原 `styles.css` 与 `ipad-pwa/ipad.css` 拆分为 `styles/tokens.css`、`styles/base.css`、`styles/desktop.css`、`styles/tablet.css` 与 `styles/mobile.css` 五层原生样式表，三端布局物理隔离、互不穿透。
+
+### 单一真源同步机制
+- 移除 `ipad-pwa/` 目录中被 Git 重复追踪的共享源码、词表与样式副本，由根目录作为唯一真源。
+- 升级 `scripts/sync-ipad.mjs`，直接从根目录与 `ipad-pwa/` 装配 `ipad-pwa/dist/`，新增重复副本拦截、`CACHE_PREFIX` 兼容守卫与缓存版本号变更提醒；`sw.js` 同步升级至 `v6`（17 项离线资源）。
+
+### 核心逻辑轻量解耦
+- `vocab-core.js` 改由 CSS 变量（`--theme-color` / `--bg`）动态驱动 `<meta name="theme-color">`，移除色值硬编码。
+- 新增 `vocab:stats` 与 `vocab:pagechange` 轻量原生事件，`ipad-pwa/mobile.js` 改为事件订阅并移除 `MutationObserver` 与重复按钮监听。
+- 为非核心展示 DOM 节点补充空值保护，并在 `scripts/sync-ipad.mjs` 中区分必选核心 ID 与可选展示节点，允许三端独立裁剪冗余展示元素。
+
+---
+
 ## v5（2026-12-09）
 
 面向 iPhone / 手机竖屏重构 PWA 界面与单手交互基础，同时完整保留 iPad 与 PC 端既有布局与离线机制。

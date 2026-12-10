@@ -128,6 +128,28 @@ function checkSyntax() {
   }
 }
 
+// 允许端专属布局按需省略的可选展示节点（核心逻辑均已做空值保护）
+const OPTIONAL_UI_IDS = new Set([
+  "totalCount",
+  "pendingCount",
+  "topFocusCount",
+  "familiarCount",
+  "overallProgressText",
+  "overallProgressFill",
+  "pageProgressText",
+  "pageProgressFill",
+  "focusCount",
+  "completedPagesCount",
+  "pageNav",
+  "pageNavCurrent",
+  "pageNavTotal",
+  "pageNavToggle",
+  "pageNavStatus",
+  "pageNavFill",
+  "pageNavList",
+  "themeText"
+]);
+
 function checkDomBindings() {
   const pairs = [
     ["index.html", ["vocab-core.js", "app.js"]],
@@ -159,8 +181,9 @@ function checkDomBindings() {
       }
       const js = fs.readFileSync(scriptFull, "utf8");
       for (const match of js.matchAll(/getElementById\("([^"]+)"\)/g)) {
-        if (!ids.has(match[1])) {
-          errors.push(`DOM id 缺失：${scriptRel} 引用 #${match[1]}，但 ${htmlRel} 中未定义`);
+        const id = match[1];
+        if (!ids.has(id) && !OPTIONAL_UI_IDS.has(id)) {
+          errors.push(`核心 DOM id 缺失：${scriptRel} 引用 #${id}，但 ${htmlRel} 中未定义`);
         }
       }
     }

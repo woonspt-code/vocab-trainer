@@ -115,6 +115,34 @@
     return Math.round((value / total) * 100);
   }
 
+  function setText(el, value) {
+    if (el) {
+      el.textContent = String(value);
+    }
+  }
+
+  function readThemeColor(theme) {
+    if (typeof window.getComputedStyle === "function" && document.documentElement) {
+      var computed = window.getComputedStyle(document.documentElement);
+      var value = String(
+        computed.getPropertyValue("--theme-color") ||
+        computed.getPropertyValue("--bg") ||
+        ""
+      ).trim();
+      if (value) {
+        return value;
+      }
+    }
+    return theme === "dark" ? "#151716" : "#f6f4ef";
+  }
+
+  function emitEvent(name, detail) {
+    if (typeof document.dispatchEvent !== "function" || typeof CustomEvent !== "function") {
+      return;
+    }
+    document.dispatchEvent(new CustomEvent(name, { detail: detail }));
+  }
+
   function createApp(config) {
     var WORDS = Array.isArray(config.words) ? config.words : [];
     var TOTAL_PAGES = Math.ceil(WORDS.length / PAGE_SIZE);
@@ -202,7 +230,8 @@
       saveState: saveState,
       render: render,
       renderGrid: renderGrid,
-      showMessage: showMessage
+      showMessage: showMessage,
+      emitPageChange: emitPageChange
     };
 
     function getPageBounds(page) {
@@ -444,14 +473,18 @@
         }
       });
 
-      elements.pageNavList.addEventListener("click", function (event) {
-        var button = event.target.closest("[data-page]");
-        if (button) {
-          setPage(Number(button.dataset.page));
-        }
-      });
+      if (elements.pageNavList) {
+        elements.pageNavList.addEventListener("click", function (event) {
+          var button = event.target.closest("[data-page]");
+          if (button) {
+            setPage(Number(button.dataset.page));
+          }
+        });
+      }
 
-      elements.pageNavToggle.addEventListener("click", togglePageNavigation);
+      if (elements.pageNavToggle) {
+        elements.pageNavToggle.addEventListener("click", togglePageNavigation);
+      }
 
       elements.filterAll.addEventListener("click", function () {
         setFilter("all");
@@ -519,6 +552,15 @@
       setPage(targetPage);
     }
 
+    function emitPageChange(reason) {
+      emitEvent("vocab:pagechange", {
+        appId: APP_ID,
+        currentPage: state.currentPage,
+        totalPages: TOTAL_PAGES,
+        reason: reason || "page"
+      });
+    }
+
     function setPage(page) {
       if (typeof config.onBeforePageChange === "function") {
         config.onBeforePageChange();
@@ -527,6 +569,7 @@
       state.currentPage = clampNumber(page, 0, Math.max(TOTAL_PAGES - 1, 0));
       saveState();
       render({ scrollNav: state.currentPage !== prevPage });
+      emitPageChange("page");
     }
 
     function setFilter(filter) {
@@ -546,11 +589,11 @@
 
     function applyTheme() {
       document.documentElement.dataset.theme = state.theme;
-      elements.themeText.textContent = state.theme === "dark" ? "浅色" : "深色";
+      setText(elements.themeText, state.theme === "dark" ? "浅色" : "深色");
       if (typeof document.querySelector === "function") {
         var themeColorMeta = document.querySelector("meta[name=\"theme-color\"]");
         if (themeColorMeta) {
-          themeColorMeta.setAttribute("content", state.theme === "dark" ? "#151716" : "#f6f4ef");
+          themeColorMeta.setAttribute("content", readThemeColor(state.theme));
         }
       }
     }
@@ -566,11 +609,15 @@
 
     function applyPageNavigationState() {
       document.body.classList.toggle("nav-collapsed", state.navCollapsed);
-      elements.pageNav.classList.toggle("collapsed", state.navCollapsed);
-      elements.pageNavToggle.textContent = state.navCollapsed ? "›" : "‹";
-      elements.pageNavToggle.title = state.navCollapsed ? "展开页面导航" : "收起页面导航";
-      elements.pageNavToggle.setAttribute("aria-label", state.navCollapsed ? "展开页面导航" : "收起页面导航");
-      elements.pageNavToggle.setAttribute("aria-expanded", String(!state.navCollapsed));
+      if (elements.pageNav) {
+        elements.pageNav.classList.toggle("collapsed", state.navCollapsed);
+      }
+      if (elements.pageNavToggle) {
+        elements.pageNavToggle.textContent = state.navCollapsed ? "›" : "‹";
+        elements.pageNavToggle.title = state.navCollapsed ? "展开页面导航" : "收起页面导航";
+        elements.pageNavToggle.setAttribute("aria-label", state.navCollapsed ? "展开页面导航" : "收起页面导航");
+        elements.pageNavToggle.setAttribute("aria-expanded", String(!state.navCollapsed));
+      }
     }
 
     function shuffleCurrentPage() {
@@ -672,6 +719,7 @@
           }
           applyTheme();
           render({ syncAllNav: true, scrollNav: true });
+          emitPageChange("import");
           showMessage("进度已导入。");
         } catch (error) {
           showMessage(IMPORT_ERROR_TEXT);
@@ -742,23 +790,44 @@
       var pagePercent = getPercent(pageMasteredCount, pageWordCount);
       var overallPercent = getPercent(totalMastered, WORDS.length);
 
-      elements.totalCount.textContent = String(WORDS.length);
-      elements.pendingCount.textContent = String(pendingCount);
-      elements.topFocusCount.textContent = String(totalFocus);
-      elements.familiarCount.textContent = String(totalMastered);
-      elements.overallProgressText.textContent = overallPercent + "%";
-      elements.overallProgressFill.style.width = overallPercent + "%";
-      elements.pageProgressText.textContent = pageMasteredCount + " / " + pageWordCount;
-      elements.pageProgressFill.style.width = pagePercent + "%";
-      elements.focusCount.textContent = String(totalFocus);
-      elements.completedPagesCount.textContent = completedPagesCount + " / " + TOTAL_PAGES;
-      elements.pageNavStatus.textContent = pageMasteredCount + " / " + pageWordCount;
-      elements.pageNavFill.style.width = pagePercent + "%";
+      setText(elements.totalCount, WORDS.length);
+      setText(elements.pendingCount, pendingCount);
+      setText(elements.topFocusCount, totalFocus);
+      setText(elements.familiarCount, totalMastered);
+      setText(elements.overallProgressText, overallPercent + "%");
+      if (elements.overallProgressFill) {
+        elements.overallProgressFill.style.width = overallPercent + "%";
+      }
+      setText(elements.pageProgressText, pageMasteredCount + " / " + pageWordCount);
+      if (elements.pageProgressFill) {
+        elements.pageProgressFill.style.width = pagePercent + "%";
+      }
+      setText(elements.focusCount, totalFocus);
+      setText(elements.completedPagesCount, completedPagesCount + " / " + TOTAL_PAGES);
+      setText(elements.pageNavStatus, pageMasteredCount + " / " + pageWordCount);
+      if (elements.pageNavFill) {
+        elements.pageNavFill.style.width = pagePercent + "%";
+      }
+
+      emitEvent("vocab:stats", {
+        appId: APP_ID,
+        currentPage: state.currentPage,
+        totalPages: TOTAL_PAGES,
+        totalWords: WORDS.length,
+        pendingCount: pendingCount,
+        focusCount: totalFocus,
+        masteredCount: totalMastered,
+        completedPagesCount: completedPagesCount,
+        pageWordCount: pageWordCount,
+        pageMasteredCount: pageMasteredCount,
+        pagePercent: pagePercent,
+        overallPercent: overallPercent
+      });
     }
 
     function renderControls() {
       elements.pageInput.value = String(state.currentPage + 1);
-      elements.pageNavCurrent.textContent = String(state.currentPage + 1);
+      setText(elements.pageNavCurrent, state.currentPage + 1);
       elements.prevPage.disabled = state.currentPage <= 0;
       elements.nextPage.disabled = state.currentPage >= TOTAL_PAGES - 1;
       elements.filterAll.classList.toggle("active", state.filter === "all");
@@ -770,6 +839,10 @@
     }
 
     function buildPageNavigation() {
+      if (!elements.pageNavList) {
+        pageNavButtons = [];
+        return;
+      }
       var fragment = document.createDocumentFragment();
       pageNavButtons = new Array(TOTAL_PAGES);
 
@@ -1058,8 +1131,8 @@
     function init() {
       recomputeStatsCache();
       elements.pageInput.max = String(Math.max(TOTAL_PAGES, 1));
-      elements.pageTotalText.textContent = "/ " + TOTAL_PAGES + " 页";
-      elements.pageNavTotal.textContent = String(TOTAL_PAGES);
+      setText(elements.pageTotalText, "/ " + TOTAL_PAGES + " 页");
+      setText(elements.pageNavTotal, TOTAL_PAGES);
       applyTheme();
       buildPageNavigation();
       bindEvents();
