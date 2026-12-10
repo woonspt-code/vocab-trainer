@@ -13,7 +13,7 @@
 ### 交互与无障碍优化
 - **触屏与排版细节**：将悬停样式包裹于 `@media (hover: hover)` 消除触屏悬停粘滞；统计与页码启用等宽数字（`tabular-nums`）；英文词区标注 `lang="en"` 配合 `hyphens: auto` 与超长词字号收敛（`.long` / `.xlong`）；展开页码导航时自动居中当前页；长列表补充 `overscroll-behavior: contain` 防止滚动穿透。
 - **无障碍完善**：`pwa.js` 同步维护离线按钮的 `data-state`、`title` 与 `aria-label`；补全 `a:focus-visible` 焦点环；支持系统 `prefers-contrast: more` 与 `prefers-reduced-transparency: reduce` 辅助功能偏好。
-- **Bug 修复与缓存升级**：修复 macOS 桌面端字体回退 Arial 的问题；加固 `showMessage` 空值保护与节点引用定时比对；`sw.js` 缓存版本升级至 `v7`。
+- **Bug 修复与缓存升级**：修复 macOS 桌面端字体回退 Arial 的问题；修复 `#pageNavList` 缺少 `position: relative` 导致平板/手机端页码自动滚动偏移的问题；加固 `showMessage` / `showCustomBookMessage` 空值保护与节点引用定时比对；`sw.js` 缓存版本升级至 `v7`（17 项资源）。
 
 ---
 
