@@ -1,52 +1,51 @@
-/* Desktop (PC / Mac standalone HTML) layout */
+/* Desktop (macOS / PC standalone HTML) Split-View Study Studio */
 
 body {
-  padding-left: 184px;
-  padding-right: 132px;
+  padding-left: 224px;
+  padding-right: 0;
   font-family: var(--font-desktop);
+  transition: padding-left var(--duration-med) var(--ease-spring);
 }
 
 body.toefl-page {
-  padding-right: 16px;
+  padding-right: 0;
 }
 
 body.nav-collapsed {
-  padding-left: 88px;
+  padding-left: 68px;
 }
 
-.workspace {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
+/* Full-height docked Apple translucent sidebar */
 .page-nav {
   position: fixed;
-  left: 16px;
-  top: 24px;
-  bottom: 24px;
+  left: 0;
+  top: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
-  width: 152px;
+  width: 224px;
   margin: 0;
-  padding: 12px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
+  padding: 18px 14px 16px;
+  border: 0;
+  border-right: 1px solid var(--glass-border);
+  border-radius: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   z-index: 20;
+  transition: width var(--duration-med) var(--ease-spring), padding var(--duration-med) var(--ease-spring);
 }
 
 .page-nav.collapsed {
-  width: 64px;
-  bottom: auto;
-  padding: 8px 6px;
+  width: 68px;
+  padding: 16px 8px;
 }
 
 .page-nav.collapsed .page-nav-head {
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 0;
 }
 
@@ -56,34 +55,60 @@ body.nav-collapsed {
 
 .page-nav.collapsed .page-nav-head strong {
   font-size: 12px;
+  color: var(--muted);
   white-space: nowrap;
 }
 
-.quick-actions {
-  position: fixed;
-  right: 16px;
-  top: 24px;
-  display: grid;
-  width: 104px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-  z-index: 20;
+/* Calm centered desktop canvas (no nested box-in-box clutter) */
+.app-shell {
+  width: min(1060px, calc(100% - 48px));
+  padding: 24px 0 44px;
 }
 
-@media (max-width: 1120px) {
+.workspace {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Unified macOS-style toolbar card */
+.toolbar {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Integrated study mode pills (replaces orphaned floating right panel) */
+.quick-actions {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.word-grid {
+  gap: 12px;
+}
+
+.word-card,
+.empty-cell {
+  min-height: 104px;
+}
+
+/* Desktop narrow window / Split View adaptability */
+@media (max-width: 1180px) {
   .topbar {
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 14px;
   }
 
   .stats {
     min-width: 0;
     flex: 1 1 360px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .toolbar {
@@ -97,6 +122,8 @@ body.nav-collapsed {
   .actions {
     grid-column: 1 / -1;
     justify-content: flex-start;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
   }
 
   .progress-panel {
@@ -104,7 +131,7 @@ body.nav-collapsed {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .word-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -118,7 +145,7 @@ body.nav-collapsed {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 740px) {
   body,
   body.toefl-page,
   body.nav-collapsed {
@@ -126,32 +153,55 @@ body.nav-collapsed {
     padding-right: 0;
   }
 
+  .app-shell {
+    width: calc(100% - 28px);
+    padding-top: 14px;
+  }
+
   .page-nav,
   .page-nav.collapsed {
     position: static;
-    width: min(1180px, calc(100% - 32px));
-    margin: 16px auto 0;
-    bottom: auto;
-    display: block;
-    padding: 12px;
+    width: calc(100% - 28px);
+    margin: 14px auto 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .page-nav.collapsed .page-nav-head {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .page-nav.collapsed .page-nav-head > div > span {
+    display: inline;
+  }
+
+  .page-nav.collapsed .page-nav-head strong {
+    font-size: 16px;
+    color: var(--text);
   }
 
   .page-nav-list {
     flex: none;
-    max-height: 160px;
+    max-height: 156px;
     grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-  }
-
-  .quick-actions {
-    position: static;
-    width: min(1180px, calc(100% - 32px));
-    margin: 12px auto 0;
-    display: flex;
-    flex-wrap: wrap;
   }
 
   .word-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .page-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
   }
 }

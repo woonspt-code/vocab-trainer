@@ -1,50 +1,57 @@
-/* Mobile phone layout (<= 600px) */
+/* Mobile Phone Layout (iOS One-Handed Study Experience, <= 600px) */
 
 @media (max-width: 600px) {
   body,
   body.toefl-page,
   body.nav-collapsed {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
-  .app-bar {
+  /* Compact Frosted Navigation Bar */
+  .app-bar-inner {
     width: calc(100% - 24px);
-    padding: 6px 0;
+    padding: 7px 0;
     gap: 8px;
     flex-wrap: nowrap;
   }
 
   .book-switcher {
-    gap: 4px;
-    flex-wrap: nowrap;
+    flex: 0 1 auto;
     min-width: 0;
+    padding: 2px;
+    border-radius: var(--radius-sm);
   }
 
   .book-switcher a {
-    min-height: 40px;
-    padding: 0 8px;
-    font-size: 15px;
-    white-space: nowrap;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: calc(var(--radius-sm) - 2px);
   }
 
   .offline-check {
     min-height: 36px;
     padding: 0 10px;
     font-size: 12px;
-    border-radius: 999px;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
+  #offlineStatus {
+    gap: 5px;
+  }
+
+  /* Compact Header (Cards Visible Immediately Above the Fold) */
   .app-shell {
     width: calc(100% - 24px);
-    padding: 10px 0 18px;
+    padding: 12px 0 18px;
   }
 
   .topbar {
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 10px;
     align-items: center;
+    flex-wrap: nowrap;
   }
 
   .brand {
@@ -61,6 +68,9 @@
   h1 {
     font-size: 22px;
     line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar-actions {
@@ -72,19 +82,18 @@
 
   .custom-book-open {
     min-width: auto;
-    min-height: 38px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 14px;
     font-size: 14px;
-    border-radius: var(--radius-md);
   }
 
   .mobile-panel-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 38px;
-    padding: 0 12px;
-    border-radius: var(--radius-md);
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: var(--radius-pill);
     font-size: 14px;
     font-weight: 600;
     background: var(--surface);
@@ -93,12 +102,12 @@
   }
 
   body.mobile-panel-open .mobile-panel-toggle {
-    border-color: var(--accent);
-    background: var(--surface-soft);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--accent-soft);
     color: var(--accent-strong);
   }
 
-  /* Collapse secondary panels by default on phones so word cards appear immediately. */
+  /* Collapse secondary panels by default so word cards appear in the first fold */
   body:not(.mobile-panel-open) .stats,
   body:not(.mobile-panel-open) .actions,
   body:not(.mobile-panel-open) .progress-panel,
@@ -107,11 +116,12 @@
   }
 
   .stats {
-    gap: 6px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-md);
   }
 
   .stat {
-    padding: 8px 6px;
+    padding: 9px 6px;
     text-align: center;
   }
 
@@ -121,15 +131,20 @@
   }
 
   .stat strong {
-    font-size: 18px;
+    font-size: 17px;
   }
 
+  /* Clean Inline Filter & Progress Strip */
   .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .toolbar > .segmented {
@@ -139,24 +154,24 @@
   }
 
   .toolbar > .segmented .segment {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 38px;
+    padding: 0 13px;
     font-size: 14px;
-    border-radius: 7px;
   }
 
   .mobile-progress-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 36px;
-    padding: 0 10px;
+    min-height: 44px;
+    padding: 0 12px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--muted);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
+    box-shadow: var(--shadow-xs);
     white-space: nowrap;
   }
 
@@ -165,20 +180,27 @@
     font-weight: 700;
   }
 
+  /* Expanded iOS Inset Grouped Tool Drawer */
   .actions {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 2px;
+    margin-top: 4px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
   }
 
   .actions button {
-    min-height: 42px;
+    min-height: 44px;
     padding: 0 10px;
     font-size: 14px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     justify-content: center;
+    background: var(--surface-subtle);
   }
 
   .actions .theme-toggle {
@@ -192,17 +214,18 @@
 
   .progress-item,
   .progress-metric {
-    min-height: 58px;
-    padding: 10px;
+    min-height: 56px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
   }
 
   .progress-head {
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .progress-head strong,
   .progress-metric strong {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .quick-actions {
@@ -213,23 +236,22 @@
 
   .quick-action-button {
     flex: 1 1 0;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 10px;
     font-size: 14px;
-    border-radius: var(--radius-md);
     white-space: nowrap;
   }
 
   .page-nav,
   .page-nav.collapsed {
     margin-top: 10px;
-    padding: 10px;
-    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    border-radius: var(--radius-lg);
   }
 
   .legend {
-    margin: 8px 0 10px;
-    gap: 12px;
+    margin: 10px 0;
+    gap: 14px;
     font-size: 12px;
   }
 
@@ -250,22 +272,23 @@
   }
 
   .special-mode-undo {
-    min-height: 38px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 14px;
     font-size: 14px;
   }
 
+  /* 2-Column Tactile Mobile Word Cards */
   .word-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .word-card {
-    min-height: 82px;
-    padding: 16px 10px 26px;
-    border-radius: var(--radius-lg);
-    font-size: clamp(16px, 4.3vw, 18px);
-    line-height: 1.25;
+    min-height: 88px;
+    padding: 18px 10px 26px;
+    border-radius: var(--radius-md);
+    font-size: clamp(16px, 4.4vw, 18px);
+    line-height: 1.24;
   }
 
   .word-card::after {
@@ -275,80 +298,87 @@
   }
 
   .word-card.mastered::before {
-    left: 9px;
-    top: 8px;
-    width: 12px;
-    height: 7px;
+    left: 8px;
+    top: 7px;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
   }
 
   .word-card.focus[data-page-label]::before {
-    left: 9px;
+    left: 10px;
     top: 6px;
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .empty-cell {
     display: none;
   }
 
-  /* Thumb-friendly fixed bottom pager bar for one-handed phone use. */
+  /* Signature iOS Floating Liquid Glass Bottom Pager Dock */
   .pager {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 30;
     display: grid;
-    grid-template-columns: minmax(56px, 1fr) auto minmax(56px, 1fr);
+    grid-template-columns: 52px 1fr 52px;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: var(--glass-dock-bg);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: var(--shadow-dock), inset 0 1px 0 var(--glass-highlight);
   }
 
   .pager .icon-button {
     width: 100%;
+    height: 44px;
     min-height: 44px;
-    border-radius: var(--radius-md);
-    font-size: 26px;
+    border-radius: 20px;
+    border-color: transparent;
+    font-size: 24px;
     background: var(--surface-soft);
+    box-shadow: none;
   }
 
   .page-jump {
     justify-content: center;
     gap: 6px;
     font-size: 14px;
+    font-weight: 500;
   }
 
   .page-jump input {
-    width: 58px;
-    height: 42px;
-    min-height: 42px;
-    border-radius: var(--radius-md);
+    width: 60px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 14px;
     font-weight: 700;
+    background: var(--surface);
   }
 
-  /* Floating toast so status messages are visible anywhere on long pages. */
+  /* Floating Apple Capsule Toast above Glass Dock */
   .message {
     position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 20px;
+    right: 20px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
     z-index: 40;
     min-height: 0;
     margin: 0;
-    padding: 10px 14px;
-    border-radius: var(--radius-lg);
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--text) 92%, transparent);
     color: var(--bg);
     font-size: 14px;
     font-weight: 600;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--shadow-md);
     pointer-events: none;
   }
 
@@ -356,11 +386,11 @@
     display: none;
   }
 
-  /* iOS bottom-sheet style custom wordbook dialog. */
+  /* Native iOS Bottom Sheet for Custom Wordbook */
   .custom-book-dialog {
     width: 100%;
     max-width: 100%;
-    height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - 12px));
+    height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - 10px));
     max-height: none;
     margin: auto 0 0;
     border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
@@ -376,22 +406,32 @@
   }
 
   .custom-book {
+    position: relative;
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
     gap: 10px;
-    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+    padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .custom-book-head h2 {
-    font-size: 20px;
+  /* Authentic iOS Sheet Grabber */
+  .custom-book::before {
+    content: "";
+    display: block;
+    align-self: center;
+    width: 36px;
+    height: 5px;
+    flex-shrink: 0;
+    margin-bottom: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--line-strong);
   }
 
-  .custom-book-stats {
-    gap: 8px;
+  .custom-book-head h2 {
+    font-size: 20px;
   }
 
   .custom-book-stats div {
@@ -425,7 +465,7 @@
 
   .custom-book-tools .segmented .segment {
     flex: 1 1 0;
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 8px;
     font-size: 14px;
   }
@@ -451,8 +491,8 @@
   .custom-word-item {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
-    min-height: 50px;
-    padding: 8px 10px;
+    min-height: 54px;
+    padding: 8px 12px;
   }
 
   .custom-word-item strong {
@@ -464,8 +504,8 @@
   }
 
   .custom-word-actions button {
-    min-height: 36px;
-    padding: 0 10px;
+    min-height: 40px;
+    padding: 0 11px;
     font-size: 13px;
   }
 
@@ -475,14 +515,22 @@
   }
 
   .custom-pagination button {
-    min-height: 40px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 14px;
     font-size: 14px;
   }
 
   .custom-pagination strong {
     min-width: 0;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-transparency: reduce) {
+  .pager {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
   }
 }
 

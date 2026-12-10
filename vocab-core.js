@@ -133,7 +133,7 @@
         return value;
       }
     }
-    return theme === "dark" ? "#151716" : "#f6f4ef";
+    return theme === "dark" ? "#0e0f12" : "#f2f2f7";
   }
 
   function emitEvent(name, detail) {
@@ -511,6 +511,29 @@
       });
 
       window.addEventListener("storage", handleStorageEvent);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+          return;
+        }
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+          return;
+        }
+        var active = document.activeElement;
+        if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT" || active.isContentEditable)) {
+          return;
+        }
+        if (typeof document.querySelector === "function" && document.querySelector("dialog[open]")) {
+          return;
+        }
+        if (event.key === "ArrowLeft" && state.currentPage > 0) {
+          event.preventDefault();
+          setPage(state.currentPage - 1);
+        } else if (event.key === "ArrowRight" && state.currentPage < TOTAL_PAGES - 1) {
+          event.preventDefault();
+          setPage(state.currentPage + 1);
+        }
+      });
     }
 
     function handleStorageEvent(event) {
