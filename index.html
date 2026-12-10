@@ -44,6 +44,11 @@
     </aside>
 
     <div class="app-shell">
+      <nav class="book-switcher" aria-label="切换词表">
+        <a href="index.html" aria-current="page">雅思核心词</a>
+        <a href="toefl.html">TOEFL 乱序词</a>
+      </nav>
+
       <header class="topbar">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">A</span>
@@ -53,7 +58,7 @@
           </div>
         </div>
 
-        <button type="button" id="customBookOpen" class="custom-book-open">生词本</button>
+        <button type="button" id="customBookOpen" class="custom-book-open" title="打开生词本 (B)">生词本</button>
 
         <section class="stats" aria-label="学习统计">
           <div class="stat">
@@ -78,26 +83,26 @@
       <main class="workspace">
         <section class="toolbar" aria-label="操作栏">
           <div class="pager" aria-label="分页">
-            <button type="button" id="prevPage" class="icon-button" aria-label="上一页" title="上一页">‹</button>
+            <button type="button" id="prevPage" class="icon-button" aria-label="上一页" title="上一页 (←)">‹</button>
             <label class="page-jump">
               <span>第</span>
-              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+              <input id="pageInput" type="number" min="1" value="1" inputmode="numeric" title="输入页码跳转 (G)">
               <span id="pageTotalText">/ 145 页</span>
             </label>
-            <button type="button" id="nextPage" class="icon-button" aria-label="下一页" title="下一页">›</button>
+            <button type="button" id="nextPage" class="icon-button" aria-label="下一页" title="下一页 (→)">›</button>
           </div>
 
           <div class="segmented" role="group" aria-label="筛选">
-            <button type="button" id="filterAll" class="segment active" data-filter="all">全部</button>
-            <button type="button" id="filterReview" class="segment" data-filter="review">待复习</button>
+            <button type="button" id="filterAll" class="segment active" data-filter="all" title="显示全部 (R)">全部</button>
+            <button type="button" id="filterReview" class="segment" data-filter="review" title="仅看未掌握 (R)">待复习</button>
           </div>
 
           <div class="actions" aria-label="学习操作">
-            <button type="button" id="shufflePage">重新洗牌</button>
+            <button type="button" id="shufflePage" title="重新洗牌当前页 (S)">重新洗牌</button>
             <button type="button" id="clearPage">清空当前页</button>
             <button type="button" id="exportData">导出进度</button>
             <button type="button" id="importData">导入进度</button>
-            <button type="button" id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换主题">
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换主题 (T)">
               <span class="theme-icon" aria-hidden="true"></span>
               <span id="themeText">深色</span>
             </button>
@@ -152,9 +157,9 @@
           <button type="button" id="specialModeUndo" class="special-mode-undo" hidden>撤销</button>
         </section>
 
-        <section id="wordGrid" class="word-grid" aria-label="单词网格"></section>
+        <section id="wordGrid" class="word-grid" lang="en" aria-label="单词网格"></section>
 
-        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
       </main>
     </div>
 
@@ -208,7 +213,7 @@
           <input id="customImportFile" type="file" accept="application/json,.json" hidden>
         </section>
 
-        <section id="customWordList" class="custom-word-list" aria-label="生词列表"></section>
+        <section id="customWordList" class="custom-word-list" lang="en" aria-label="生词列表"></section>
 
         <section class="custom-pagination" aria-label="生词本分页">
           <button type="button" id="customPrevPage">上一页</button>
@@ -216,7 +221,7 @@
           <button type="button" id="customNextPage">下一页</button>
         </section>
 
-        <p id="customBookMessage" class="custom-book-message" role="status" aria-live="polite"></p>
+        <div id="customBookMessage" class="custom-book-message" role="status" aria-live="polite"></div>
       </section>
     </dialog>
 

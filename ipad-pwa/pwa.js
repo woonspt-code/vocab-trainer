@@ -9,9 +9,12 @@
   var inspectPromise = null;
   var watchedWorkers = typeof WeakSet === "function" ? new WeakSet() : null;
 
-  function setStatus(text, state) {
+  function setStatus(text, state, detail) {
     status.textContent = text;
     status.dataset.state = state;
+    checkButton.dataset.state = state;
+    checkButton.title = detail || text;
+    checkButton.setAttribute("aria-label", detail || text);
   }
 
   function inspectCache() {
@@ -36,23 +39,24 @@
       }
 
       var timer = window.setTimeout(function () {
-        setStatus("离线状态未确认，点击重试", "error");
+        setStatus("离线状态未确认，点击重试", "error", "离线状态未确认，点此重试检查");
         finish(false);
       }, INSPECT_TIMEOUT_MS);
 
       channel.port1.onmessage = function (event) {
         var data = event && event.data ? event.data : {};
         if (!data.ready) {
-          setStatus("离线资源不完整", "error");
+          setStatus("离线资源不完整", "error", "离线资源不完整，点此联网补全");
           finish(false);
         } else if (registration.waiting) {
-          setStatus("离线可用 · 新版待启用", "ready");
+          setStatus("离线可用 · 新版待启用", "ready", "离线可用；新版已就绪，关闭全部窗口重开生效");
           finish(true);
         } else {
           var version = typeof data.version === "string"
             ? data.version.replace("vocab-ipad-", "")
             : "";
-          setStatus(version ? "已可离线使用 · " + version : "已可离线使用", "ready");
+          var label = version ? "已可离线使用 · " + version : "已可离线使用";
+          setStatus(label, "ready", label);
           finish(true);
         }
       };
@@ -60,7 +64,7 @@
       try {
         registration.active.postMessage("OFFLINE_STATUS", [channel.port2]);
       } catch (error) {
-        setStatus("离线状态检查失败，点击重试", "error");
+        setStatus("离线状态检查失败，点击重试", "error", "离线状态检查失败，点此重试");
         finish(false);
       }
     });

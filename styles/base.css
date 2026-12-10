@@ -34,9 +34,16 @@ button {
   transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, opacity 120ms ease;
 }
 
-button:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  button:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  button:disabled:hover {
+    border-color: var(--line);
+    transform: none;
+  }
 }
 
 button:active {
@@ -49,12 +56,8 @@ button:disabled {
   transform: none;
 }
 
-button:disabled:hover {
-  border-color: var(--line);
-  transform: none;
-}
-
 button:focus-visible,
+a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 .word-card:focus-visible {
@@ -137,6 +140,7 @@ h1 {
 
 .stat strong {
   font-size: 24px;
+  font-variant-numeric: tabular-nums;
 }
 
 .toolbar {
@@ -168,6 +172,7 @@ h1 {
   gap: 6px;
   color: var(--muted);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .page-jump input {
@@ -178,6 +183,7 @@ h1 {
   background: var(--surface-soft);
   color: var(--text);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .segmented {
@@ -237,6 +243,7 @@ h1 {
 .progress-head strong,
 .progress-metric strong {
   font-size: 22px;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
@@ -306,6 +313,7 @@ h1 {
 
 .page-nav-head strong {
   font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .page-nav-toggle {
@@ -342,6 +350,7 @@ h1 {
 
 .page-nav-summary-text strong {
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
 .page-nav-track {
@@ -394,6 +403,7 @@ h1 {
 }
 
 .page-nav-list {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: grid;
@@ -403,6 +413,7 @@ h1 {
   gap: 6px;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 2px;
   scrollbar-width: thin;
 }
@@ -417,6 +428,7 @@ h1 {
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .page-nav-button.active {
@@ -593,7 +605,17 @@ h1 {
   text-align: center;
   font-size: 20px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.word-card.long {
+  font-size: 17px;
+}
+
+.word-card.xlong {
+  font-size: 15px;
 }
 
 .word-card::after {
@@ -624,6 +646,7 @@ h1 {
   color: color-mix(in srgb, var(--focus-ink) 65%, transparent);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .word-card.mastered {
@@ -692,9 +715,22 @@ h1 {
 }
 
 .message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   min-height: 22px;
   margin: 14px 0 0;
   color: var(--muted);
+}
+
+.message-action {
+  min-height: 28px;
+  padding: 0 10px;
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 /* Custom wordbook dialog */
@@ -794,6 +830,7 @@ h1 {
 
 .custom-book-stats strong {
   font-size: 24px;
+  font-variant-numeric: tabular-nums;
 }
 
 .custom-word-list {
@@ -802,6 +839,7 @@ h1 {
   gap: 8px;
   max-height: 420px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 4px;
 }
 
@@ -816,9 +854,14 @@ h1 {
   min-width: 180px;
   color: var(--muted);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .custom-book-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   min-height: 22px;
   margin: 0;
   color: var(--muted);

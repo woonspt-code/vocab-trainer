@@ -157,6 +157,7 @@
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
@@ -268,6 +269,14 @@
     line-height: 1.25;
   }
 
+  .word-card.long {
+    font-size: clamp(14.5px, 3.8vw, 16px);
+  }
+
+  .word-card.xlong {
+    font-size: clamp(13.5px, 3.5vw, 15px);
+  }
+
   .word-card::after {
     right: 9px;
     bottom: 6px;
@@ -339,6 +348,7 @@
     right: 16px;
     bottom: calc(76px + env(safe-area-inset-bottom));
     z-index: 40;
+    justify-content: center;
     min-height: 0;
     margin: 0;
     padding: 10px 14px;
@@ -349,11 +359,19 @@
     font-weight: 600;
     text-align: center;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    pointer-events: none;
   }
 
   .message:empty {
     display: none;
+  }
+
+  .message .message-action {
+    min-height: 30px;
+    padding: 0 10px;
+    border-color: color-mix(in srgb, var(--bg) 45%, transparent);
+    background: transparent;
+    color: var(--bg);
+    font-size: 13px;
   }
 
   /* iOS bottom-sheet style custom wordbook dialog. */
@@ -489,5 +507,13 @@
 @media (max-width: 340px) {
   .custom-word-item {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-transparency: reduce) {
+  .pager {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

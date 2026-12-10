@@ -10,6 +10,8 @@
   var pageProgressText = document.getElementById("pageProgressText");
   var overallProgressText = document.getElementById("overallProgressText");
   var pageInput = document.getElementById("pageInput");
+  var pageNav = document.getElementById("pageNav");
+  var pageNavToggle = document.getElementById("pageNavToggle");
   var pageNavList = document.getElementById("pageNavList");
 
   var mobileMedia = window.matchMedia ? window.matchMedia(MOBILE_QUERY) : null;
@@ -23,6 +25,21 @@
     return Boolean(window.matchMedia && window.matchMedia(REDUCED_MOTION_QUERY).matches);
   }
 
+  function scrollActivePageIntoView() {
+    if (!pageNavList || (pageNav && pageNav.classList.contains("collapsed"))) {
+      return;
+    }
+    var active = pageNavList.querySelector(".page-nav-button.active");
+    if (!active || pageNavList.clientHeight <= 0) {
+      return;
+    }
+    var listRect = pageNavList.getBoundingClientRect();
+    var activeRect = active.getBoundingClientRect();
+    var relativeTop = activeRect.top - listRect.top + pageNavList.scrollTop;
+    var targetTop = relativeTop - Math.max((pageNavList.clientHeight - activeRect.height) / 2, 0);
+    pageNavList.scrollTop = Math.max(targetTop, 0);
+  }
+
   function setPanelOpen(nextOpen) {
     panelOpen = Boolean(nextOpen) && isMobileViewport();
     document.body.classList.toggle("mobile-panel-open", panelOpen);
@@ -30,10 +47,13 @@
       panelToggle.textContent = panelOpen ? "收起工具" : "统计与工具";
       panelToggle.setAttribute("aria-expanded", String(panelOpen));
     }
+    if (panelOpen && typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(scrollActivePageIntoView);
+    }
   }
 
   function scrollToTopOnMobile() {
-    if (!isMobileViewport() || window.scrollY <= 80) {
+    if (!isMobileViewport() || window.scrollY <= 60) {
       return;
     }
     try {
@@ -86,6 +106,14 @@
           // Ignore browsers that reject selection on numeric inputs.
         }
       }, 0);
+    });
+  }
+
+  if (pageNavToggle) {
+    pageNavToggle.addEventListener("click", function () {
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(scrollActivePageIntoView);
+      }
     });
   }
 

@@ -60,6 +60,20 @@
       app = api;
       bindIeltsEvents();
     },
+    onKeyDown: function (event) {
+      var lower = event.key.toLowerCase();
+      if (lower === "b") {
+        event.preventDefault();
+        openCustomBook();
+      } else if (lower === "f") {
+        event.preventDefault();
+        if (viewMode === VIEW_FOCUS) {
+          exitSpecialMode();
+        } else {
+          enterFocusMode();
+        }
+      }
+    },
     onAfterInit: function (api) {
       if (customStorageError) {
         showCustomBookMessage(customStorageError);
@@ -467,10 +481,20 @@
       return;
     }
 
-    if (button.dataset.customAction === "delete" && window.confirm("确定删除这个生词吗？")) {
-      customBookState.entries.splice(index, 1);
+    if (button.dataset.customAction === "delete") {
+      var removed = customBookState.entries.splice(index, 1)[0];
       saveCustomBookState();
       renderCustomBook();
+      showCustomBookMessage("已删除「" + removed.text + "」", {
+        label: "撤销",
+        onClick: function () {
+          var insertAt = Math.min(index, customBookState.entries.length);
+          customBookState.entries.splice(insertAt, 0, removed);
+          saveCustomBookState();
+          renderCustomBook();
+          showCustomBookMessage("已恢复「" + removed.text + "」");
+        }
+      });
     }
   }
 
@@ -654,17 +678,41 @@
     return normalizeCustomWordText(text).toLowerCase();
   }
 
-  function showCustomBookMessage(text) {
+  function showCustomBookMessage(text, action) {
     text = customStorageError || text;
-    elements.customBookMessage.textContent = text;
     window.clearTimeout(showCustomBookMessage.timer);
+    if (!elements.customBookMessage) {
+      return;
+    }
+    elements.customBookMessage.replaceChildren();
+    if (!text) {
+      return;
+    }
+    var span = document.createElement("span");
+    span.textContent = text;
+    elements.customBookMessage.appendChild(span);
+
+    var hasAction = !customStorageError && action && typeof action.onClick === "function" && action.label;
+    if (hasAction) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "message-action";
+      btn.textContent = action.label;
+      btn.addEventListener("click", function () {
+        window.clearTimeout(showCustomBookMessage.timer);
+        elements.customBookMessage.replaceChildren();
+        action.onClick();
+      });
+      elements.customBookMessage.appendChild(btn);
+    }
+
     if (customStorageError) {
       return;
     }
     showCustomBookMessage.timer = window.setTimeout(function () {
-      if (elements.customBookMessage.textContent === text) {
-        elements.customBookMessage.textContent = "";
+      if (elements.customBookMessage.firstChild === span) {
+        elements.customBookMessage.replaceChildren();
       }
-    }, 2400);
+    }, hasAction ? 4200 : 2400);
   }
 }());

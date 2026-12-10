@@ -98,6 +98,24 @@
     return Boolean(document.body && document.body.dataset.defaultNavCollapsed === "true");
   }
 
+  function getLengthClass(word) {
+    var text = String(word || "");
+    var parts = text.split(/[\s\-\/]+/);
+    var maxPart = 0;
+    for (var i = 0; i < parts.length; i += 1) {
+      if (parts[i].length > maxPart) {
+        maxPart = parts[i].length;
+      }
+    }
+    if (maxPart >= 15 || text.length >= 18) {
+      return " xlong";
+    }
+    if (maxPart >= 12 || text.length >= 15) {
+      return " long";
+    }
+    return "";
+  }
+
   function getStatusClass(status) {
     if (status === STATUS_FOCUS) {
       return "focus";
@@ -510,7 +528,96 @@
         }
       });
 
+      elements.wordGrid.addEventListener("contextmenu", function (event) {
+        var card = event.target.closest("button.word-card[data-word-id]");
+        if (!card) {
+          return;
+        }
+        event.preventDefault();
+        var wordId = Number(card.dataset.wordId);
+        var nextStatus = getStatus(wordId) === STATUS_MASTERED ? STATUS_PENDING : STATUS_MASTERED;
+        applyWordStatusTransition(wordId, nextStatus, card);
+      });
+
+      document.addEventListener("keydown", handleGlobalKeydown);
       window.addEventListener("storage", handleStorageEvent);
+    }
+
+    function isEditableTarget(target) {
+      if (!target || typeof target.tagName !== "string") {
+        return false;
+      }
+      var tag = target.tagName.toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.isContentEditable);
+    }
+
+    function handleGlobalKeydown(event) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+        return;
+      }
+      if (typeof document.querySelector === "function" && document.querySelector("dialog[open]")) {
+        return;
+      }
+      if (isEditableTarget(event.target) || isEditableTarget(document.activeElement)) {
+        return;
+      }
+
+      var key = event.key;
+      var focusedCard = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest("button.word-card[data-word-id]")
+        : null;
+
+      if (focusedCard && (key === "0" || key === "1" || key === "2")) {
+        event.preventDefault();
+        applyWordStatusTransition(Number(focusedCard.dataset.wordId), Number(key), focusedCard);
+        return;
+      }
+
+      if (key === "ArrowLeft" || key === "[") {
+        if (state.currentPage > 0) {
+          event.preventDefault();
+          setPage(state.currentPage - 1);
+        }
+        return;
+      }
+      if (key === "ArrowRight" || key === "]") {
+        if (state.currentPage < TOTAL_PAGES - 1) {
+          event.preventDefault();
+          setPage(state.currentPage + 1);
+        }
+        return;
+      }
+
+      var lower = key.toLowerCase();
+      if (lower === "r") {
+        event.preventDefault();
+        setFilter(state.filter === "review" ? "all" : "review");
+        return;
+      }
+      if (lower === "s") {
+        if (!elements.shufflePage.disabled) {
+          event.preventDefault();
+          shuffleCurrentPage();
+        }
+        return;
+      }
+      if (lower === "g") {
+        event.preventDefault();
+        elements.pageInput.focus();
+        if (typeof elements.pageInput.select === "function") {
+          elements.pageInput.select();
+        }
+        return;
+      }
+      if (lower === "t") {
+        event.preventDefault();
+        toggleTheme();
+        return;
+      }
+
+      if (typeof config.onKeyDown === "function") {
+        config.onKeyDown(event, api);
+      }
     }
 
     function handleStorageEvent(event) {
@@ -1024,7 +1131,7 @@
     }
 
     function updateWordCardElement(button, wordId, status, showPageBadge) {
-      button.className = "word-card " + getStatusClass(status);
+      button.className = "word-card " + getStatusClass(status) + getLengthClass(WORDS[wordId]);
       button.dataset.stateLabel = STATUS_LABELS[status];
       var pageNumber = getPageForWord(wordId) + 1;
       if (showPageBadge) {
@@ -1065,15 +1172,45 @@
     function cycleWordStatus(wordId, cardElement) {
       var prevStatus = getStatus(wordId);
       var nextStatus = (prevStatus + 1) % 3;
+      applyWordStatusTransition(wordId, nextStatus, cardElement);
+    }
+
+    function applyWordStatusTransition(wordId, nextStatus, cardElement) {
+      var prevStatus = getStatus(wordId);
+      if (prevStatus === nextStatus) {
+        return;
+      }
       setWordStatus(wordId, nextStatus);
 
       if (typeof config.onAfterCycleWordStatus === "function") {
         config.onAfterCycleWordStatus(wordId, nextStatus, api, prevStatus);
       }
 
+      var inSpecialMode = typeof config.isSpecialMode === "function" && config.isSpecialMode();
       var shouldKeepCard = typeof config.shouldKeepCardOnCycle === "function"
         ? config.shouldKeepCardOnCycle(wordId, nextStatus, api)
         : (state.filter !== "review" || nextStatus !== STATUS_MASTERED);
+
+      if (!inSpecialMode && state.filter === "review" && nextStatus === STATUS_MASTERED) {
+        showMessage("已掌握「" + WORDS[wordId] + "」", {
+          label: "撤销",
+          onClick: function () {
+            setWordStatus(wordId, prevStatus);
+            renderGrid();
+            showMessage("已撤销「" + WORDS[wordId] + "」");
+          }
+        });
+      } else if (!inSpecialMode && state.filter === "all" && nextStatus === STATUS_MASTERED) {
+        var pageSize = getPageSize(state.currentPage);
+        if (pageSize > 0 && pageMasteredCounts[state.currentPage] === pageSize && state.currentPage < TOTAL_PAGES - 1) {
+          showMessage("本页 " + pageSize + " 词已全部掌握", {
+            label: "进入下一页",
+            onClick: function () {
+              setPage(state.currentPage + 1);
+            }
+          });
+        }
+      }
 
       if (shouldKeepCard && cardElement && cardElement.parentNode === elements.wordGrid) {
         updateWordCardElement(cardElement, wordId, nextStatus, Boolean(cardElement.dataset.pageLabel));
@@ -1114,18 +1251,42 @@
       return Number(state.statuses[wordId]) || STATUS_PENDING;
     }
 
-    function showMessage(text) {
+    function showMessage(text, action) {
       text = storageError || text;
-      elements.message.textContent = text;
       window.clearTimeout(messageTimer);
+      if (!elements.message) {
+        return;
+      }
+      elements.message.replaceChildren();
+      if (!text) {
+        return;
+      }
+      var span = document.createElement("span");
+      span.textContent = text;
+      elements.message.appendChild(span);
+
+      var hasAction = !storageError && action && typeof action.onClick === "function" && action.label;
+      if (hasAction) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "message-action";
+        btn.textContent = action.label;
+        btn.addEventListener("click", function () {
+          window.clearTimeout(messageTimer);
+          elements.message.replaceChildren();
+          action.onClick();
+        });
+        elements.message.appendChild(btn);
+      }
+
       if (storageError) {
         return;
       }
       messageTimer = window.setTimeout(function () {
-        if (elements.message.textContent === text) {
-          elements.message.textContent = "";
+        if (elements.message.firstChild === span) {
+          elements.message.replaceChildren();
         }
-      }, 2400);
+      }, hasAction ? 4200 : 2400);
     }
 
     function init() {
