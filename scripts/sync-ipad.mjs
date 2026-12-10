@@ -18,7 +18,10 @@ const SHARED_FILES = [
   "vocab-core.js",
   "app.js",
   "toefl-app.js",
-  "styles.css",
+  "styles/tokens.css",
+  "styles/base.css",
+  "styles/tablet.css",
+  "styles/mobile.css",
   "core-words.js",
   "toefl-random-words.js"
 ];
@@ -27,8 +30,10 @@ const SHARED_FILES = [
 const DIST_FILES = [
   "index.html",
   "toefl.html",
-  "styles.css",
-  "ipad.css",
+  "styles/tokens.css",
+  "styles/base.css",
+  "styles/tablet.css",
+  "styles/mobile.css",
   "vocab-core.js",
   "app.js",
   "toefl-app.js",

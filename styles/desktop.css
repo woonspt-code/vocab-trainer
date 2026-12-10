@@ -1,0 +1,157 @@
+/* Desktop (PC / Mac standalone HTML) layout */
+
+body {
+  padding-left: 184px;
+  padding-right: 132px;
+  font-family: var(--font-desktop);
+}
+
+body.toefl-page {
+  padding-right: 16px;
+}
+
+body.nav-collapsed {
+  padding-left: 88px;
+}
+
+.workspace {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.page-nav {
+  position: fixed;
+  left: 16px;
+  top: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  width: 152px;
+  margin: 0;
+  padding: 12px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+}
+
+.page-nav.collapsed {
+  width: 64px;
+  bottom: auto;
+  padding: 8px 6px;
+}
+
+.page-nav.collapsed .page-nav-head {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 0;
+}
+
+.page-nav.collapsed .page-nav-head > div > span {
+  display: none;
+}
+
+.page-nav.collapsed .page-nav-head strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.quick-actions {
+  position: fixed;
+  right: 16px;
+  top: 24px;
+  display: grid;
+  width: 104px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+}
+
+@media (max-width: 1120px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .stats {
+    min-width: 0;
+    flex: 1 1 360px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .toolbar > .segmented {
+    justify-self: end;
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .progress-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .word-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .custom-book-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .custom-book-tools > input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  body,
+  body.toefl-page,
+  body.nav-collapsed {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .page-nav,
+  .page-nav.collapsed {
+    position: static;
+    width: min(1180px, calc(100% - 32px));
+    margin: 16px auto 0;
+    bottom: auto;
+    display: block;
+    padding: 12px;
+  }
+
+  .page-nav-list {
+    flex: none;
+    max-height: 160px;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+
+  .quick-actions {
+    position: static;
+    width: min(1180px, calc(100% - 32px));
+    margin: 12px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .word-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
